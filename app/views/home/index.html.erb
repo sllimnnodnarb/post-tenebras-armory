@@ -1,0 +1,380 @@
+<div class="min-h-screen bg-stone-50 font-serif">
+
+  <!-- Hero Section -->
+  <div class="relative h-screen flex items-center justify-center overflow-hidden bg-stone-900">
+    
+    <div class="absolute inset-0 bg-[radial-gradient(#d1d5db_1px,transparent_1px)] [background-size:50px_50px] opacity-20"></div>
+
+    <div class="relative z-10 text-center px-6 max-w-3xl mx-auto">
+      <div class="flex flex-col items-center mb-6">
+        <img src="/logo.png" alt="Post Tenebras Armory Logo" class="h-80 md:h-80 w-auto mb-6" style="margin-bottom:30px;">
+        <p class="text-stone-300 uppercase tracking-[3px] text-sm mb-4">Est. 2027</p>
+      </div>
+      <p class="text-xl md:text-1xl text-stone-300 tracking-widest uppercase mb-12">Precision Rifles for Discriminating Shooters</p>
+    </div>
+
+    <div class="absolute bottom-12 left-1/2 -translate-x-1/2 text-stone-400 text-sm tracking-widest flex flex-col items-center">
+      <span style="opacity:0.2;">SCROLL</span>
+      <div class="w-px h-12 bg-gradient-to-b from-transparent via-stone-400 to-transparent mt-2"></div>
+    </div>
+  </div>
+
+  <!-- Values Section -->
+  <div class="relative w-full overflow-hidden" style="height: 520px;">
+    <video class="absolute inset-0 w-full h-full object-cover" autoplay muted loop playsinline>
+      <source src="/mountains-video.mp4" type="video/mp4">
+    </video>
+    <div class="absolute inset-0 bg-stone-900/55"></div>
+    <div class="relative z-10 h-full flex items-center justify-center">
+      <div class="max-w-4xl mx-auto px-6 text-center">
+        <h2 class="text-4xl md:text-5xl font-light text-white leading-tight">
+          Carefully Crafted for<br>
+          Confidence in every shot.
+        </h2>
+      </div>
+    </div>
+  </div>
+
+  <!-- Available Products -->
+  <div class="py-20 bg-stone-50">
+    <div class="max-w-6xl mx-auto px-6">
+      <h3 class="text-center text-stone-400 uppercase tracking-widest text-sm mb-12">Available Builds</h3>
+      
+      <div class="grid md:grid-cols-3 gap-8">
+        
+        <!-- Product 1 -->
+        <div class="group relative bg-white border border-stone-100 hover:border-stone-300 transition p-8">
+          <div class="aspect-square bg-stone-100 mb-6 overflow-hidden cursor-zoom-in"
+               onclick="openLightbox('/rifle-1.jpeg')">
+            <img src="/rifle-1.jpeg" 
+                 alt="Vincens Tenebras rifle" 
+                 class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105 pointer-events-none">
+          </div>
+
+          <h4 class="font-medium text-lg">VINCENS TENEBRAS</h4>
+          <h4 class="font-medium text-lg" style="color: #A67B5B;"><i>(conquering darkness)</i></h4>
+          <p class="text-stone-500 text-sm mt-1 mb-6">$9,650</p>
+
+          <a href="#" 
+             class="absolute bottom-6 right-6 px-5 py-2.5 bg-stone-900 text-white text-sm tracking-wide hover:bg-stone-700 transition">
+            Buy Now
+          </a>
+        </div>
+        
+        <!-- Product 2 -->
+        <div class="group bg-white border border-stone-100 hover:border-stone-300 transition p-8">
+          <div class="aspect-square bg-stone-100 mb-6"></div>
+          <h4 class="font-medium text-lg">Build 2</h4>
+          <p class="text-stone-500 text-sm mt-1">$12,275</p>
+        </div>
+        
+        <!-- Product 3 -->
+        <div class="group bg-white border border-stone-100 hover:border-stone-300 transition p-8">
+          <div class="aspect-square bg-stone-100 mb-6"></div>
+          <h4 class="font-medium text-lg">Build 3</h4>
+          <p class="text-stone-500 text-sm mt-1">$8,900</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  
+  <!-- Customer Reviews Carousel -->
+<section class="py-24" style="background-color: #EDE6DB;">
+  <div class="max-w-4xl mx-auto px-6">
+    
+    <h3 class="text-center text-stone-400 uppercase tracking-widest text-sm mb-14">
+      What Shooters Are Saying
+    </h3>
+
+    <div class="relative">
+      <!-- Reviews Track -->
+      <div id="reviews-track" class="overflow-hidden">
+        <div id="reviews-slider" class="flex transition-transform duration-500 ease-in-out">
+          
+          <!-- Review 1 -->
+          <div class="w-full flex-shrink-0 px-4">
+            <blockquote class="text-center">
+              <p class="text-xl md:text-2xl font-light text-stone-800 leading-relaxed mb-8">
+                “The Vincens Tenebras is the most confidence-inspiring rifle I’ve ever taken into the field. Every shot feels intentional.”
+              </p>
+              <footer class="text-sm text-stone-500 tracking-wide">
+                — Marcus R., Wyoming
+              </footer>
+            </blockquote>
+          </div>
+
+          <!-- Review 2 -->
+          <div class="w-full flex-shrink-0 px-4">
+            <blockquote class="text-center">
+              <p class="text-xl md:text-2xl font-light text-stone-800 leading-relaxed mb-8">
+                “Exceptional craftsmanship. You can feel the attention to detail the moment you shoulder it.”
+              </p>
+              <footer class="text-sm text-stone-500 tracking-wide">
+                — Daniel K., Colorado
+              </footer>
+            </blockquote>
+          </div>
+
+          <!-- Review 3 -->
+          <div class="w-full flex-shrink-0 px-4">
+            <blockquote class="text-center">
+              <p class="text-xl md:text-2xl font-light text-stone-800 leading-relaxed mb-8">
+                “Built for the kind of open country where long-range precision actually matters. It delivers.”
+              </p>
+              <footer class="text-sm text-stone-500 tracking-wide">
+                — Sarah T., Montana
+              </footer>
+            </blockquote>
+          </div>
+
+          <!-- Review 4 -->
+          <div class="w-full flex-shrink-0 px-4">
+            <blockquote class="text-center">
+              <p class="text-xl md:text-2xl font-light text-stone-800 leading-relaxed mb-8">
+                “I’ve owned a lot of custom rifles. This one stands apart — balanced, accurate, and purpose-built.”
+              </p>
+              <footer class="text-sm text-stone-500 tracking-wide">
+                — Jonathan P., Idaho
+              </footer>
+            </blockquote>
+          </div>
+
+          <!-- Review 5 -->
+          <div class="w-full flex-shrink-0 px-4">
+            <blockquote class="text-center">
+              <p class="text-xl md:text-2xl font-light text-stone-800 leading-relaxed mb-8">
+                “From the first trigger press, it was clear this wasn’t just another rifle. It was crafted with real intention.”
+              </p>
+              <footer class="text-sm text-stone-500 tracking-wide">
+                — Eli M., Utah
+              </footer>
+            </blockquote>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Navigation Dots -->
+      <div class="flex justify-center gap-3 mt-12">
+        <button onclick="goToReview(0)" class="review-dot w-2 h-2 rounded-full bg-stone-400 transition"></button>
+        <button onclick="goToReview(1)" class="review-dot w-2 h-2 rounded-full bg-stone-300 transition"></button>
+        <button onclick="goToReview(2)" class="review-dot w-2 h-2 rounded-full bg-stone-300 transition"></button>
+        <button onclick="goToReview(3)" class="review-dot w-2 h-2 rounded-full bg-stone-300 transition"></button>
+        <button onclick="goToReview(4)" class="review-dot w-2 h-2 rounded-full bg-stone-300 transition"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden bg-black/90 overflow-y-auto">
+    
+    <button id="lightbox-close" 
+            class="fixed top-5 right-5 text-white text-4xl hover:text-stone-300 z-50 leading-none bg-transparent border-none cursor-pointer">
+      &times;
+    </button>
+
+    <div class="min-h-full flex items-center justify-center p-4 md:p-8">
+      <div class="flex flex-col md:flex-row w-full max-w-6xl bg-stone-900 shadow-2xl overflow-hidden" style="max-height: 90vh;">
+        
+        <!-- LEFT: Image -->
+        <div id="lightbox-content" class="relative w-full md:w-3/5 bg-stone-950 overflow-hidden cursor-grab" style="min-height: 450px;">
+          <img id="lightbox-img" 
+               src="" 
+               alt="Product detail"
+               class="absolute top-1/2 left-1/2 select-none pointer-events-none"
+               style="max-width: 95%; max-height: 95%; width: auto; height: auto; transform: translate(-50%, -50%) scale(1);">
+        </div>
+
+        <!-- RIGHT: Specs -->
+        <div class="w-full md:w-2/5 bg-stone-50 text-stone-800 p-6 md:p-8 overflow-y-auto">
+          <h3 class="text-xl font-medium mb-1">VINCENS TENEBRAS</h3>
+          <p class="text-sm mb-6" style="color: #A67B5B;"><i>(conquering darkness)</i></p>
+
+          <h4 class="text-sm uppercase tracking-widest text-stone-500 mb-4">Specifications</h4>
+
+          <ul class="space-y-3 text-sm leading-relaxed">
+            <li class="flex gap-2"><span class="text-stone-400">•</span><span>Chassis: MDT HNT26</span></li>
+            <li class="flex gap-2"><span class="text-stone-400">•</span><span>Caliber: .22 Creedmoor</span></li>
+            <li class="flex gap-2"><span class="text-stone-400">•</span><span>Barrel: 20" Proof Research Barrel</span></li>
+            <li class="flex gap-2"><span class="text-stone-400">•</span><span>Action: Defiance Ruckus, Full Nitride Coating</span></li>
+            <li class="flex gap-2"><span class="text-stone-400">•</span><span>Trigger: TriggerTech Special Pro Curve</span></li>
+            <li class="flex gap-2"><span class="text-stone-400">•</span><span>Optics: Nightforce NX8 4-32x50, RPM Rings W/Bubble Level</span></li>
+            <li class="flex gap-2"><span class="text-stone-400">•</span><span>Bipod: Tricer</span></li>
+            <li class="flex gap-2"><span class="text-stone-400">•</span><span>Can: Silencer Co Omega W/3 Port Brake</span></li>
+            <li class="flex gap-2"><span class="text-stone-400">•</span><span>Weight: 12.4 lbs</span></li>
+            <li class="flex gap-2"><span class="text-stone-400">•</span><span>Overall Length: 47.5"</span></li>
+          </ul>
+
+          <div class="mt-8 pt-6 border-t border-stone-200">
+            <p class="text-2xl font-medium mb-4">$9,650</p>
+            <a href="#" class="block w-full text-center px-6 py-3 bg-stone-900 text-white text-sm tracking-wide hover:bg-stone-700 transition">
+              Buy Now
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Footer -->
+<footer class="bg-stone-900 text-stone-400">
+  <div class="max-w-6xl mx-auto px-6 py-16">
+    
+    <div class="grid md:grid-cols-3 gap-12 mb-12">
+      
+      <!-- Brand -->
+      <div>
+        <h3 class="text-white text-lg tracking-wide mb-4">POST TENEBRAS ARMORY</h3>
+        <p class="text-sm leading-relaxed max-w-xs">
+          Precision rifles for discriminating shooters.
+        </p>
+      </div>
+
+      <!-- Links -->
+      <div>
+        <h4 class="text-stone-300 text-sm uppercase tracking-widest mb-4">Navigate</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="#" class="hover:text-white transition">Available Builds</a></li>
+          <li><a href="#" class="hover:text-white transition">Custom Orders</a></li>
+          <li><a href="#" class="hover:text-white transition">About</a></li>
+          <li><a href="#" class="hover:text-white transition">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact / Info -->
+      <div>
+        <h4 class="text-stone-300 text-sm uppercase tracking-widest mb-4">Contact</h4>
+        <ul class="space-y-2 text-sm">
+          <li>Est. 2027</li>
+          <li>Wyoming, USA</li>
+          <li class="pt-2">
+            <a href="mailto:info@posttenebrasarmory.com" class="hover:text-white transition">
+              info@posttenebrasarmory.com
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="border-t border-stone-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs tracking-wide">
+      <p>© 2027 Post Tenebras Armory. All rights reserved.</p>
+      <p class="text-stone-500 italic">Vincens Tenebras</p>
+    </div>
+
+  </div>
+</footer>
+
+<script>
+(function() {
+  let scale = 1;
+  let posX = 0;
+  let posY = 0;
+  let isDragging = false;
+  let startX = 0;
+  let startY = 0;
+
+  const lightbox = document.getElementById('lightbox');
+  const img = document.getElementById('lightbox-img');
+  const content = document.getElementById('lightbox-content');
+  const closeBtn = document.getElementById('lightbox-close');
+
+  window.openLightbox = function(src) {
+    img.src = src;
+    scale = 1;
+    posX = 0;
+    posY = 0;
+    updateTransform();
+
+    lightbox.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+  };
+
+  function closeLightbox() {
+    lightbox.classList.add('hidden');
+    document.body.style.overflow = '';
+  }
+
+  function updateTransform() {
+    img.style.transform = `translate(calc(-50% + ${posX}px), calc(-50% + ${posY}px)) scale(${scale})`;
+  }
+
+  closeBtn.addEventListener('click', function(e) {
+    e.preventDefault();
+    e.stopPropagation();
+    closeLightbox();
+  });
+
+  content.addEventListener('wheel', function(e) {
+    e.preventDefault();
+    const rect = content.getBoundingClientRect();
+    const mouseX = e.clientX - rect.left;
+    const mouseY = e.clientY - rect.top;
+
+    const delta = e.deltaY > 0 ? -0.15 : 0.15;
+    const newScale = Math.min(Math.max(1, scale + delta), 5);
+
+    const scaleChange = newScale / scale;
+    posX = mouseX - (mouseX - posX) * scaleChange;
+    posY = mouseY - (mouseY - posY) * scaleChange;
+
+    scale = newScale;
+    updateTransform();
+  }, { passive: false });
+
+  content.addEventListener('mousedown', function(e) {
+    if (scale <= 1.05) return;
+    isDragging = true;
+    startX = e.clientX - posX;
+    startY = e.clientY - posY;
+    content.style.cursor = 'grabbing';
+  });
+
+  window.addEventListener('mousemove', function(e) {
+    if (!isDragging) return;
+    posX = e.clientX - startX;
+    posY = e.clientY - startY;
+    updateTransform();
+  });
+
+  window.addEventListener('mouseup', function() {
+    isDragging = false;
+    content.style.cursor = 'grab';
+  });
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeLightbox();
+  });
+
+  lightbox.addEventListener('click', function(e) {
+    if (e.target === lightbox) closeLightbox();
+  });
+})();
+  
+// Reviews Carousel
+let currentReview = 0;
+const totalReviews = 5;
+
+function goToReview(index) {
+  currentReview = index;
+  const slider = document.getElementById('reviews-slider');
+  slider.style.transform = `translateX(-${currentReview * 100}%)`;
+
+  // Update dots
+  document.querySelectorAll('.review-dot').forEach((dot, i) => {
+    dot.classList.toggle('bg-stone-400', i === currentReview);
+    dot.classList.toggle('bg-stone-300', i !== currentReview);
+  });
+}
+
+// Auto-advance every 6 seconds
+setInterval(() => {
+  currentReview = (currentReview + 1) % totalReviews;
+  goToReview(currentReview);
+}, 6000);
+</script>
