@@ -57,7 +57,10 @@ Rails.application.configure do
   # config.action_mailer.raise_delivery_errors = false
 
   # Set host to be used by links generated in mailer templates.
-  config.action_mailer.default_url_options = { host: "example.com" }
+  config.action_mailer.default_url_options = {
+    host: ENV["CANONICAL_HOST"].presence || "posttenebrasarmory.com",
+    protocol: "https"
+  }
 
   # Specify outgoing SMTP server. Remember to add smtp/* credentials via rails credentials:edit.
   # config.action_mailer.smtp_settings = {
@@ -78,12 +81,18 @@ Rails.application.configure do
   # Only use :id for inspections in production.
   config.active_record.attributes_for_inspect = [ :id ]
 
-  # Enable DNS rebinding protection and other `Host` header attacks.
-  # config.hosts = [
-  #   "example.com",     # Allow requests from example.com
-  #   /.*\.example\.com/ # Allow requests from subdomains like `www.example.com`
-  # ]
-  #
-  # Skip DNS rebinding protection for the default health check endpoint.
-  # config.host_authorization = { exclude: ->(request) { request.path == "/up" } }
+  # Allow the canonical domain, the www alias, and the Heroku hostname.
+  config.hosts = [
+    "posttenebrasarmory.com",
+    "www.posttenebrasarmory.com",
+    "post-tenebras-armory-1fe7f0492c1e.herokuapp.com"
+  ]
+
+  # Skip DNS rebinding protection for health checks and ACM validation.
+  config.host_authorization = {
+    exclude: ->(request) { request.path == "/up" || request.path.start_with?("/.well-known/") }
+  }
+
+  require Rails.root.join("lib/canonical_host_redirect")
+  config.middleware.insert_before 0, CanonicalHostRedirect
 end
