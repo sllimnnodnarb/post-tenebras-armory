@@ -1,1 +1,137 @@
 @import "tailwindcss";
+
+@theme {
+  --font-display: "Playfair Display", serif;
+  --font-body: "Instrument Serif", serif;
+  --color-copper: #A67B5B;
+  --color-cream: #EDE6DB;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-base tracking-wide shadow-sm transition duration-200 ease-out;
+    @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-stone-500;
+    @apply disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-sm {
+    @apply px-3 py-1.5 text-sm;
+  }
+
+  .btn-primary {
+    @apply bg-stone-900 text-white hover:bg-stone-700 hover:shadow-md active:bg-stone-800;
+  }
+
+  .btn-secondary {
+    @apply border border-stone-300 bg-white text-stone-700 hover:border-stone-400 hover:bg-stone-50 hover:text-stone-900;
+  }
+
+  .btn-danger {
+    @apply border border-red-200 bg-red-50 text-red-800 hover:border-red-300 hover:bg-red-100;
+  }
+
+  .admin-nav-link {
+    @apply rounded-lg px-3 py-2 text-sm tracking-wide text-stone-300 transition duration-200 hover:bg-white/10 hover:text-white;
+    @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-200/80;
+  }
+
+  .admin-nav-link-active {
+    @apply bg-white/10 text-white;
+  }
+
+  .admin-label {
+    @apply mb-2 block text-base text-stone-700;
+  }
+
+  .admin-help {
+    @apply mt-1.5 text-sm text-stone-500;
+  }
+
+  .admin-input {
+    @apply w-full rounded-lg border border-stone-300 bg-white px-4 py-3 text-base text-stone-800 shadow-sm transition duration-200;
+    @apply placeholder:text-stone-400 focus:border-stone-500 focus:outline-none focus:ring-2 focus:ring-stone-300;
+  }
+
+  .admin-input-error {
+    @apply border-red-400 focus:border-red-500 focus:ring-red-200;
+  }
+
+  .admin-thumb {
+    @apply h-16 w-16 rounded-xl object-cover shadow-sm ring-1 ring-stone-200;
+  }
+
+  .admin-thumb-empty {
+    @apply flex items-center justify-center bg-stone-100 text-center text-[11px] leading-tight text-stone-400;
+  }
+
+  .admin-status {
+    @apply inline-flex rounded-full px-2.5 py-0.5 text-sm capitalize ring-1 ring-inset;
+  }
+
+  .admin-toast {
+    @apply relative w-full max-w-lg rounded-xl border px-4 py-3 shadow-lg;
+  }
+
+  .admin-toast-notice {
+    @apply border-stone-200 bg-white text-stone-800;
+  }
+
+  .admin-toast-alert {
+    @apply border-red-200 bg-red-50 text-red-800;
+  }
+
+  .admin-toast-dismiss {
+    @apply absolute right-2 top-2 rounded-md px-2 text-xl leading-none text-stone-500 transition hover:text-stone-800;
+    @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-400;
+  }
+
+  .photo-dropzone {
+    @apply flex min-h-40 cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-stone-300 bg-stone-50 px-6 py-10 text-center transition duration-200;
+    @apply hover:border-stone-400 hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-400;
+  }
+
+  .photo-dropzone.is-dragover {
+    @apply border-stone-700 bg-white shadow-inner;
+  }
+
+  .photo-card {
+    @apply relative overflow-hidden rounded-xl bg-stone-100 shadow-sm ring-1 ring-stone-200;
+  }
+
+  .photo-card.is-dragging {
+    @apply opacity-60 ring-2 ring-stone-500;
+  }
+
+  .photo-card-image {
+    @apply aspect-square w-full object-cover;
+  }
+
+  .photo-card-cover {
+    @apply absolute left-2 top-2 rounded-full bg-stone-900/85 px-2 py-0.5 text-xs tracking-wide text-white;
+  }
+
+  .photo-card-actions {
+    @apply flex flex-wrap gap-1 bg-white/95 p-2;
+  }
+
+  .photo-card-btn {
+    @apply rounded-md border border-stone-200 bg-white px-2 py-1 text-xs text-stone-700 transition hover:bg-stone-50;
+    @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-400;
+  }
+
+  .photo-card-btn-danger {
+    @apply ml-auto border-red-200 text-red-700 hover:bg-red-50;
+  }
+
+  .photo-card-progress {
+    @apply absolute inset-x-0 bottom-10 bg-stone-900/70 px-2 py-1 text-center text-xs text-white;
+  }
+
+  .admin-confirm {
+    @apply w-[min(28rem,calc(100%-2rem))] rounded-2xl border border-stone-200 bg-white p-6 text-stone-800 shadow-xl;
+  }
+
+  .admin-confirm::backdrop {
+    @apply bg-stone-900/50;
+  }
+}

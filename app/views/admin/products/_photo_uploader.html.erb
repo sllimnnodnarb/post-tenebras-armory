@@ -1,0 +1,92 @@
+<% pending_signed_ids = Array(params.dig(:product, :photos)).select { |value| value.is_a?(String) && value.present? && !value.start_with?("#") } %>
+
+<div data-controller="photo-uploader"
+     data-photo-uploader-direct-upload-url-value="<%= rails_direct_uploads_path %>"
+     data-photo-uploader-max-bytes-value="<%= Product::MAX_PHOTO_BYTES %>"
+     data-photo-uploader-accepted-types-value="<%= Product::ALLOWED_PHOTO_TYPES.to_json %>"
+     class="space-y-4">
+  <%= hidden_field_tag "product[photo_sync]", "1" %>
+
+  <div data-photo-uploader-target="gallery" class="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4" aria-live="polite">
+    <% product.photos.each_with_index do |photo, index| %>
+      <% attachment = photo.respond_to?(:id) && photo.id ? photo : nil %>
+      <% signed_id = photo.blob.signed_id %>
+      <div class="photo-card"
+           draggable="true"
+           data-photo-uploader-target="card"
+           data-photo-token="<%= attachment ? "attachment:#{attachment.id}" : "blob:#{signed_id}" %>">
+        <% if attachment %>
+          <%= hidden_field_tag "product[existing_photo_ids][]", attachment.id, id: nil %>
+        <% else %>
+          <%= hidden_field_tag "product[photos][]", signed_id, id: nil %>
+        <% end %>
+        <%= hidden_field_tag "product[photo_order][]", attachment ? "attachment:#{attachment.id}" : "blob:#{signed_id}", id: nil %>
+        <%= image_tag photo, alt: "Listing photo #{index + 1}", class: "photo-card-image" %>
+        <span class="photo-card-cover <%= 'hidden' unless index.zero? %>" data-cover-badge>Cover</span>
+        <div class="photo-card-actions">
+          <button type="button" class="photo-card-btn" data-action="photo-uploader#moveLeft" aria-label="Move photo earlier">←</button>
+          <button type="button" class="photo-card-btn" data-action="photo-uploader#moveRight" aria-label="Move photo later">→</button>
+          <button type="button" class="photo-card-btn photo-card-btn-danger" data-action="photo-uploader#remove" aria-label="Remove photo">Remove</button>
+        </div>
+      </div>
+    <% end %>
+
+    <% pending_signed_ids.each do |signed_id| %>
+      <% next if product.photos.any? { |photo| photo.blob.signed_id == signed_id } %>
+      <% blob = ActiveStorage::Blob.find_signed(signed_id) rescue nil %>
+      <% next unless blob %>
+      <div class="photo-card"
+           draggable="true"
+           data-photo-uploader-target="card"
+           data-photo-token="blob:<%= signed_id %>">
+        <%= hidden_field_tag "product[photos][]", signed_id, id: nil %>
+        <%= hidden_field_tag "product[photo_order][]", "blob:#{signed_id}", id: nil %>
+        <%= image_tag blob, alt: blob.filename.to_s, class: "photo-card-image" %>
+        <span class="photo-card-cover hidden" data-cover-badge>Cover</span>
+        <div class="photo-card-actions">
+          <button type="button" class="photo-card-btn" data-action="photo-uploader#moveLeft" aria-label="Move photo earlier">←</button>
+          <button type="button" class="photo-card-btn" data-action="photo-uploader#moveRight" aria-label="Move photo later">→</button>
+          <button type="button" class="photo-card-btn photo-card-btn-danger" data-action="photo-uploader#remove" aria-label="Remove photo">Remove</button>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+  <div data-photo-uploader-target="dropzone"
+       class="photo-dropzone"
+       tabindex="0"
+       role="button"
+       aria-label="Add photos. Drag and drop files here, or press Enter to browse."
+       data-action="click->photo-uploader#browse keydown.enter->photo-uploader#browse keydown.space->photo-uploader#browse dragenter->photo-uploader#dragEnter dragover->photo-uploader#dragOver dragleave->photo-uploader#dragLeave drop->photo-uploader#drop">
+    <div class="pointer-events-none">
+      <p class="text-lg text-stone-800">Drag photos here</p>
+      <p class="mt-1 text-sm text-stone-500">or click to browse · JPEG, PNG, WebP, or GIF · up to 10 MB each</p>
+    </div>
+  </div>
+
+  <%= f.file_field :photos,
+        multiple: true,
+        accept: Product::ALLOWED_PHOTO_TYPES.join(","),
+        class: "sr-only",
+        data: { photo_uploader_target: "input", action: "change->photo-uploader#filesSelected" } %>
+
+  <p class="admin-help">You can add several photos at once. Reorder them so the best shot is first.</p>
+  <div data-photo-uploader-target="errors" class="hidden rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800" role="alert"></div>
+  <p data-photo-uploader-target="status" class="text-sm text-stone-500" aria-live="polite"></p>
+  <%= admin_field_error(product, :photos) %>
+
+  <template>
+    <div class="photo-card" draggable="true" data-photo-uploader-target="card">
+      <input type="hidden" name="product[photos][]" data-signed-id>
+      <input type="hidden" name="product[photo_order][]" data-order-token>
+      <img alt="" class="photo-card-image" data-preview>
+      <span class="photo-card-cover hidden" data-cover-badge>Cover</span>
+      <div class="photo-card-progress hidden" data-progress>Uploading…</div>
+      <div class="photo-card-actions">
+        <button type="button" class="photo-card-btn" data-action="photo-uploader#moveLeft" aria-label="Move photo earlier">←</button>
+        <button type="button" class="photo-card-btn" data-action="photo-uploader#moveRight" aria-label="Move photo later">→</button>
+        <button type="button" class="photo-card-btn photo-card-btn-danger" data-action="photo-uploader#remove" aria-label="Remove photo">Remove</button>
+      </div>
+    </div>
+  </template>
+</div>

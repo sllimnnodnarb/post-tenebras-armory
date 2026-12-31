@@ -67,3 +67,6 @@ end
 gem "tailwindcss-rails", "~> 4.0"
 
 gem "devise", "~> 5.0"
+
+# Production photo uploads (Heroku filesystem is ephemeral)
+gem "aws-sdk-s3", require: false

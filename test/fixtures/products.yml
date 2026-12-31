@@ -1,13 +1,14 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+rifle:
+  name: Vincens Tenebras
+  subtitle: conquering darkness
+  description: A precision rifle built for the field.
+  price: 9650.00
+  category: rifle
+  status: active
 
-one:
-  name: MyString
-  description: MyText
-  price: 9.99
-  category: MyString
-
-two:
-  name: MyString
-  description: MyText
-  price: 9.99
-  category: MyString
+sold_hat:
+  name: Field Hat
+  description: Shop hat.
+  price: 35.00
+  category: hats
+  status: sold

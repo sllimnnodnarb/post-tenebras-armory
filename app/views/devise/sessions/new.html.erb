@@ -3,15 +3,12 @@
     <h2 class="text-3xl font-light text-stone-800 text-center mb-10">Admin Login</h2>
 
     <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
-    Erb<% if @product.errors.any? %>
-  <div class="bg-red-50 border border-red-200 text-red-700 p-4 mb-6 text-sm">
-    <ul class="list-disc list-inside">
-      <% @product.errors.full_messages.each do |msg| %>
-        <li><%= msg %></li>
+      <% if flash[:alert].present? %>
+        <div class="bg-red-50 border border-red-200 text-red-700 p-4 mb-6 text-sm" role="alert">
+          <%= flash[:alert] %>
+        </div>
       <% end %>
-    </ul>
-  </div>
-<% end %>
+
       <div class="mb-6">
         <%= f.label :email, class: "block text-base text-stone-600 mb-2" %>
         <%= f.email_field :email, autofocus: true, autocomplete: "email",

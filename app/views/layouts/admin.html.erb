@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title><%= content_for(:title) || "Admin · Post Tenebras Armory" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Instrument+Serif&display=swap');
+      body { font-family: 'Instrument Serif', serif; }
+      h1, h2, h3 { font-family: 'Playfair Display', serif; }
+    </style>
+
+    <%= yield :head %>
+
+    <link rel="icon" href="/favicon.jpg?v=4" type="image/jpeg">
+    <link rel="apple-touch-icon" href="/favicon.jpg">
+
+    <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="min-h-screen bg-stone-50 text-stone-800 antialiased" data-controller="confirm">
+    <dialog data-confirm-target="dialog" class="admin-confirm">
+      <form method="dialog" class="space-y-5">
+        <h2 class="text-2xl text-stone-800">Please confirm</h2>
+        <p data-confirm-target="message" class="text-base text-stone-600"></p>
+        <div class="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+          <button type="button" class="btn btn-secondary" data-action="confirm#cancel">Cancel</button>
+          <button type="button" class="btn btn-danger" data-action="confirm#accept">Delete listing</button>
+        </div>
+      </form>
+    </dialog>
+
+    <header class="border-b border-stone-200 bg-stone-900 text-stone-200">
+      <div class="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <div class="flex items-center gap-3">
+          <%= link_to admin_products_path, class: "flex items-center gap-3 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-200/80" do %>
+            <img src="/logo.png" alt="" class="h-11 w-11 rounded-full object-cover shadow-sm ring-1 ring-white/10">
+            <div>
+              <p class="font-[Playfair_Display,serif] text-lg leading-tight text-white">Post Tenebras Armory</p>
+              <p class="text-sm tracking-wide text-stone-400">Listing manager</p>
+            </div>
+          <% end %>
+        </div>
+
+        <nav class="flex flex-wrap items-center gap-2" aria-label="Admin">
+          <%= link_to "Listings", admin_products_path, class: "admin-nav-link #{'admin-nav-link-active' if controller_name == 'products' && action_name == 'index'}" %>
+          <%= link_to "Add listing", new_admin_product_path, class: "admin-nav-link #{'admin-nav-link-active' if action_name.in?(%w[new create])}" %>
+          <%= link_to "View shop", root_path, class: "admin-nav-link" %>
+          <%= button_to "Log out", destroy_user_session_path, method: :delete, class: "admin-nav-link", form: { class: "inline" } %>
+        </nav>
+      </div>
+    </header>
+
+    <div id="flash" class="pointer-events-none fixed inset-x-0 top-24 z-50 flex flex-col items-center gap-2 px-4 sm:top-20" aria-live="polite">
+      <% flash.each do |type, message| %>
+        <% next if message.blank? %>
+        <div class="pointer-events-auto admin-toast <%= type.to_s == 'alert' ? 'admin-toast-alert' : 'admin-toast-notice' %>"
+             data-controller="flash"
+             role="status">
+          <p class="pr-6 text-base"><%= message %></p>
+          <button type="button" class="admin-toast-dismiss" data-action="flash#dismiss" aria-label="Dismiss message">&times;</button>
+        </div>
+      <% end %>
+    </div>
+
+    <main class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+      <%= yield %>
+    </main>
+  </body>
+</html>

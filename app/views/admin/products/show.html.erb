@@ -1,20 +1,56 @@
-<div class="min-h-screen bg-stone-50 py-16">
-  <div class="max-w-3xl mx-auto px-6">
-    <h1 class="text-4xl font-light text-stone-800 mb-6"><%= @product.name %></h1>
-    <p class="text-xl text-stone-600 mb-4"><%= @product.category.capitalize %> · $<%= number_with_precision(@product.price, precision: 2) %></p>
-    <p class="text-base text-stone-700 mb-8 leading-relaxed"><%= @product.description %></p>
+<% content_for :title, "#{@product.name} · Post Tenebras Armory" %>
 
+<div class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+  <div>
+    <p class="text-sm uppercase tracking-[0.2em] text-stone-500"><%= @product.category.to_s.capitalize %></p>
+    <h1 class="mt-1 text-4xl font-light text-stone-800"><%= @product.name %></h1>
+    <% if @product.subtitle.present? %>
+      <p class="mt-2 italic" style="color: #A67B5B;"><%= @product.subtitle %></p>
+    <% end %>
+  </div>
+  <div class="flex flex-col gap-2 sm:flex-row">
+    <%= link_to "Edit", edit_admin_product_path(@product), class: "btn btn-primary" %>
+    <%= link_to "Back to listings", admin_products_path, class: "btn btn-secondary" %>
+  </div>
+</div>
+
+<div class="grid gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+  <section class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm sm:p-6">
+    <h2 class="text-xl text-stone-800">Photos</h2>
     <% if @product.photos.attached? %>
-      <div class="grid grid-cols-2 gap-4 mb-8">
-        <% @product.photos.each do |photo| %>
-          <%= image_tag photo, class: "w-full h-64 object-cover" %>
+      <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+        <% @product.photos.each_with_index do |photo, index| %>
+          <figure class="relative overflow-hidden rounded-xl shadow-sm ring-1 ring-stone-200">
+            <%= image_tag photo, alt: "#{@product.name} photo #{index + 1}", class: "aspect-square w-full object-cover" %>
+            <% if index.zero? %>
+              <figcaption class="absolute left-2 top-2 rounded-full bg-stone-900/85 px-2 py-0.5 text-xs tracking-wide text-white">Cover</figcaption>
+            <% end %>
+          </figure>
         <% end %>
       </div>
+    <% else %>
+      <p class="mt-4 rounded-xl border border-dashed border-stone-300 bg-stone-50 px-4 py-10 text-center text-stone-500">No photos on this listing yet.</p>
     <% end %>
+  </section>
 
-    <div class="flex gap-4">
-      <%= link_to "Edit", edit_admin_product_path(@product), class: "bg-stone-900 text-white px-6 py-2" %>
-      <%= link_to "Back to Listings", admin_products_path, class: "text-stone-600" %>
+  <section class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm sm:p-6">
+    <dl class="space-y-4">
+      <div>
+        <dt class="text-sm uppercase tracking-wide text-stone-500">Price</dt>
+        <dd class="mt-1 text-2xl text-stone-800">$<%= number_with_precision(@product.price, precision: 2) %></dd>
+      </div>
+      <div>
+        <dt class="text-sm uppercase tracking-wide text-stone-500">Status</dt>
+        <dd class="mt-2"><span class="admin-status <%= admin_status_classes(@product.status) %>"><%= @product.status.presence || "unset" %></span></dd>
+      </div>
+      <div>
+        <dt class="text-sm uppercase tracking-wide text-stone-500">Description</dt>
+        <dd class="mt-1 leading-relaxed text-stone-700"><%= @product.description.presence || "No description yet." %></dd>
+      </div>
+    </dl>
+
+    <div class="mt-8 border-t border-stone-100 pt-5">
+      <%= button_to "Delete listing", admin_product_path(@product), method: :delete, class: "btn btn-danger w-full", form: { data: { turbo_confirm: "Delete “#{@product.name}”? This cannot be undone." } } %>
     </div>
-  </div>
+  </section>
 </div>
