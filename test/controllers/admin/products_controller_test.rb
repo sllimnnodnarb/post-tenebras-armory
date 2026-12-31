@@ -69,6 +69,39 @@ class Admin::ProductsControllerTest < ActionDispatch::IntegrationTest
     assert product.photos.attached?
   end
 
+  test "creating a listing still succeeds if job enqueue fails" do
+    sign_in @admin
+    adapter = ActiveJob::Base.queue_adapter
+    adapter.singleton_class.alias_method :enqueue_without_failure, :enqueue
+    adapter.define_singleton_method(:enqueue) do |*|
+      raise ActiveJob::EnqueueError, "queue unavailable"
+    end
+    adapter.define_singleton_method(:enqueue_at) do |*|
+      raise ActiveJob::EnqueueError, "queue unavailable"
+    end
+
+    assert_difference("Product.count", 1) do
+      post admin_products_url, params: {
+        product: {
+          name: "Queue Safe Rifle",
+          price: 5100,
+          category: "rifle",
+          status: "active",
+          photos: [ fixture_file_upload("photo.jpg", "image/jpeg") ]
+        }
+      }
+    end
+
+    assert_redirected_to admin_products_url
+    assert Product.find_by(name: "Queue Safe Rifle").photos.attached?
+  ensure
+    if adapter.singleton_class.instance_methods(false).include?(:enqueue_without_failure)
+      adapter.singleton_class.alias_method :enqueue, :enqueue_without_failure
+      adapter.singleton_class.remove_method :enqueue_without_failure
+    end
+    adapter.singleton_class.remove_method(:enqueue_at) if adapter.singleton_class.instance_methods(false).include?(:enqueue_at)
+  end
+
   test "rejects invalid listing data" do
     sign_in @admin
 
