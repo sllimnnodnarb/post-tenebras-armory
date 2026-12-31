@@ -52,7 +52,7 @@ class Admin::ProductsController < Admin::BaseController
   end
 
   def product_params
-    params.require(:product).permit(:name, :subtitle, :description, :price, :category, :status)
+    params.require(:product).permit(:name, :subtitle, :description, :variations, :price, :category, :status)
   end
 
   def submitted_photos

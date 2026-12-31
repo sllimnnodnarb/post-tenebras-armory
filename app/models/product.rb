@@ -17,7 +17,26 @@ class Product < ApplicationRecord
     photos.first
   end
 
+  def detail_items
+    list_items(description)
+  end
+
+  def variation_items
+    list_items(variations)
+  end
+
+  def detail_item_parts(item)
+    label, value = item.split(":", 2).map(&:strip)
+    return [ nil, item ] if label.blank? || value.nil?
+
+    [ label, value ]
+  end
+
   private
+
+  def list_items(text)
+    text.to_s.split(/[,•\r\n]+/).map(&:strip).reject(&:blank?)
+  end
 
   def acceptable_photos
     photos.each do |photo|

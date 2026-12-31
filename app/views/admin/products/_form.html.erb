@@ -39,9 +39,15 @@
       </div>
 
       <div>
-        <%= f.label :description, "Description", class: "admin-label" %>
-        <%= f.text_area :description, rows: 6, class: admin_input_classes(product, :description) %>
-        <p class="admin-help">Share the build details, intended use, and anything a buyer should know.</p>
+        <%= f.label :description, "Details", class: "admin-label" %>
+        <%= f.text_area :description, rows: 6, placeholder: "Comma separated list", class: admin_input_classes(product, :description) %>
+        <p class="admin-help">Each item becomes a bullet point.</p>
+      </div>
+
+      <div>
+        <%= f.label :variations, "Variations", class: "admin-label" %>
+        <%= f.text_area :variations, rows: 4, placeholder: "Comma separated list", class: admin_input_classes(product, :variations) %>
+        <p class="admin-help">Other ways this rifle can be built, e.g. colors, calibers. Each becomes a bullet.</p>
       </div>
     </div>
   </section>
