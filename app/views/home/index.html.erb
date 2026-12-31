@@ -70,10 +70,7 @@
 <% end %>
       <p class="text-stone-500 text-sm mt-1 mb-6">$<%= number_with_precision(product.price, precision: 2) %></p>
 
-      <a href="#" 
-         class="absolute bottom-6 right-6 px-5 py-2.5 bg-stone-900 text-white text-sm tracking-wide hover:bg-stone-700 transition">
-        Buy Now
-      </a>
+      <%= render "products/buy_button", product: product, css_class: "absolute bottom-6 right-6 px-5 py-2.5 bg-stone-900 text-white text-sm tracking-wide hover:bg-stone-700 transition" %>
     </div>
   <% end %>
 </div>
@@ -169,48 +166,72 @@
 </section>
   
   <!-- Custom Build Inquiry -->
-<section class="py-24 bg-stone-50">
+<section id="custom-build" class="py-24 bg-stone-50">
   <div class="max-w-2xl mx-auto px-6">
     <h3 class="text-center text-stone-400 uppercase tracking-widest text-sm mb-4">Start a Custom Build</h3>
     <h2 class="text-center text-3xl md:text-4xl font-light text-stone-800 mb-10">
       Tell us what you need.
     </h2>
 
-    <form action="#" method="post" class="space-y-6">
+    <% if notice.present? %>
+      <p class="mb-8 border border-stone-300 bg-white px-4 py-3 text-center text-stone-800" role="status"><%= notice %></p>
+    <% end %>
+
+    <% if @inquiry_product.present? %>
+      <p class="mb-6 text-center text-sm tracking-wide text-stone-600">Inquiring about: <%= @inquiry_product.name %></p>
+    <% end %>
+
+    <% if @inquiry&.errors&.any? %>
+      <div class="mb-6 border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800" role="alert">
+        <p class="mb-2">Please fix the following:</p>
+        <ul class="list-disc pl-5 space-y-1">
+          <% @inquiry.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <%= form_with model: @inquiry, url: inquiries_path, class: "space-y-6" do |form| %>
+      <%= form.hidden_field :product_id %>
+
+      <div class="inquiry-honeypot" aria-hidden="true">
+        <%= form.label :website, "Website" %>
+        <%= form.text_field :website, tabindex: "-1", autocomplete: "off" %>
+      </div>
+
       <div>
-        <label class="block text-sm text-stone-600 mb-2">Name</label>
-        <input type="text" name="name" required 
-               class="w-full bg-white border border-stone-300 text-stone-800 px-4 py-3 focus:outline-none focus:border-stone-500">
+        <%= form.label :name, "Name", class: "block text-sm text-stone-600 mb-2" %>
+        <%= form.text_field :name, required: true,
+               class: "w-full bg-white border border-stone-300 text-stone-800 px-4 py-3 focus:outline-none focus:border-stone-500" %>
       </div>
 
       <div class="grid md:grid-cols-2 gap-6">
         <div>
-          <label class="block text-sm text-stone-600 mb-2">Email</label>
-          <input type="email" name="email" required 
-                 class="w-full bg-white border border-stone-300 text-stone-800 px-4 py-3 focus:outline-none focus:border-stone-500">
+          <%= form.label :email, "Email", class: "block text-sm text-stone-600 mb-2" %>
+          <%= form.email_field :email, required: true,
+                 class: "w-full bg-white border border-stone-300 text-stone-800 px-4 py-3 focus:outline-none focus:border-stone-500" %>
         </div>
         <div>
-          <label class="block text-sm text-stone-600 mb-2">Phone</label>
-          <input type="tel" name="phone" 
-                 class="w-full bg-white border border-stone-300 text-stone-800 px-4 py-3 focus:outline-none focus:border-stone-500">
+          <%= form.label :phone, "Phone", class: "block text-sm text-stone-600 mb-2" %>
+          <%= form.telephone_field :phone,
+                 class: "w-full bg-white border border-stone-300 text-stone-800 px-4 py-3 focus:outline-none focus:border-stone-500" %>
         </div>
       </div>
 
       <div>
-        <label class="block text-sm text-stone-600 mb-2">What are you looking for?</label>
-        <textarea name="message" rows="5" required 
-                  class="w-full bg-white border border-stone-300 text-stone-800 px-4 py-3 focus:outline-none focus:border-stone-500"
-                  placeholder="Caliber, intended use, preferences, timeline..."></textarea>
+        <%= form.label :message, "What are you looking for?", class: "block text-sm text-stone-600 mb-2" %>
+        <%= form.text_area :message, rows: 5, required: true,
+                  class: "w-full bg-white border border-stone-300 text-stone-800 px-4 py-3 focus:outline-none focus:border-stone-500",
+                  placeholder: "Caliber, intended use, preferences, timeline..." %>
       </div>
 
       <div class="text-center">
-        <button type="submit" 
-                class="px-10 py-4 bg-stone-900 text-white text-md tracking-wide hover:bg-stone-700 transition"
-                style="padding:15px;">
-          Start My Custom Build
-        </button>
+        <%= form.submit "Start My Custom Build",
+                class: "px-10 py-4 bg-stone-900 text-white text-md tracking-wide hover:bg-stone-700 transition",
+                style: "padding:15px;" %>
       </div>
-    </form>
+    <% end %>
   </div>
 </section>
 
@@ -256,9 +277,7 @@
 
           <div class="mt-8 pt-6 border-t border-stone-200">
             <p class="text-2xl font-medium mb-4">$9,650</p>
-            <a href="#" class="block w-full text-center px-6 py-3 bg-stone-900 text-white text-sm tracking-wide hover:bg-stone-700 transition">
-              Buy Now
-            </a>
+            <%= render "products/buy_button", product: nil, css_class: "block w-full text-center px-6 py-3 bg-stone-900 text-white text-sm tracking-wide hover:bg-stone-700 transition" %>
           </div>
         </div>
 

@@ -3,6 +3,7 @@ class Product < ApplicationRecord
   ALLOWED_PHOTO_TYPES = %w[image/jpeg image/png image/webp image/gif].freeze
 
   has_many_attached :photos, dependent: :purge_later
+  has_many :inquiries, dependent: :nullify
 
   CATEGORIES = %w[rifle handgun suppressor accessories ammunition clothing hats swag].freeze
   STATUSES = %w[active sold inactive].freeze
