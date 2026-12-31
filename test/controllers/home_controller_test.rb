@@ -4,6 +4,34 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
   test "should get index" do
     get root_url
     assert_response :success
+    assert_select "#builds"
+    assert_select "#reviews"
+    assert_select "#custom-build"
+    assert_select "a[href='mailto:info@posttenebrasarmory.com']"
+    assert_select "a[href*='yourpage']", count: 0
+    assert_select "a[href^='sms:']", count: 0
+    assert_select "a[aria-label='Facebook']", count: 0
+    assert_select "a[aria-label='Instagram']", count: 0
+    assert_select "a[aria-label='X']", count: 0
+  end
+
+  test "footer social links render only when env urls are set" do
+    original = {
+      "FACEBOOK_URL" => ENV["FACEBOOK_URL"],
+      "INSTAGRAM_URL" => ENV["INSTAGRAM_URL"],
+      "X_URL" => ENV["X_URL"]
+    }
+    ENV["FACEBOOK_URL"] = "https://facebook.com/posttenebras"
+    ENV["INSTAGRAM_URL"] = "https://instagram.com/posttenebras"
+    ENV["X_URL"] = "https://x.com/posttenebras"
+
+    get root_url
+    assert_response :success
+    assert_select "a[aria-label='Facebook'][href='https://facebook.com/posttenebras']"
+    assert_select "a[aria-label='Instagram'][href='https://instagram.com/posttenebras']"
+    assert_select "a[aria-label='X'][href='https://x.com/posttenebras']"
+  ensure
+    original.each { |key, value| ENV[key] = value }
   end
 
   test "shop photos use the storage service URL" do

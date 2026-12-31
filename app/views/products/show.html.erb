@@ -26,6 +26,6 @@
       <%= render "products/buy_button", product: @product, css_class: "inline-block px-6 py-3 bg-stone-900 text-white text-sm tracking-wide hover:bg-stone-700 transition" %>
     </div>
 
-    <%= link_to "Back to Builds", root_path, class: "text-stone-600" %>
+    <%= link_to "Back to Builds", root_path(anchor: "builds"), class: "text-stone-600" %>
   </div>
 </div>

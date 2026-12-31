@@ -5,6 +5,7 @@ class ProductsControllerTest < ActionDispatch::IntegrationTest
     get product_url(products(:rifle))
     assert_response :success
     assert_select "a[href='#{root_path(product_id: products(:rifle).id, anchor: "custom-build")}']", text: "Buy Now"
+    assert_select "a[href='#{root_path(anchor: "builds")}']", text: "Back to Builds"
   end
 
   test "product details render as an escaped bullet list" do
