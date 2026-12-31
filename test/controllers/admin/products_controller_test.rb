@@ -44,6 +44,20 @@ class Admin::ProductsControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "[data-controller='photo-uploader']"
     assert_select ".photo-dropzone"
+    assert_select "textarea[placeholder='Comma separated list']", count: 2
+    assert_select "p", text: "Each item becomes a bullet point."
+    assert_select "textarea#product_variations"
+    assert_select "p", text: /Other ways this rifle can be built/
+  end
+
+  test "admin show renders detail bullets" do
+    sign_in @admin
+    @product.update!(description: "Chassis: MDT HNT26 • Caliber: .22 Creedmoor")
+
+    get admin_product_url(@product)
+    assert_response :success
+    assert_select "ul.product-details li", count: 2
+    assert_select "ul.product-details strong", text: "Chassis"
   end
 
   test "creates a listing with photos" do
@@ -55,6 +69,7 @@ class Admin::ProductsControllerTest < ActionDispatch::IntegrationTest
           name: "Night Watch",
           subtitle: "vigilans",
           description: "A compact hunting rifle.",
+          variations: "Black chassis, Tungsten",
           price: 7200,
           category: "rifle",
           status: "active",
@@ -66,6 +81,7 @@ class Admin::ProductsControllerTest < ActionDispatch::IntegrationTest
     product = Product.order(:created_at).last
     assert_redirected_to admin_products_url
     assert_equal "Night Watch", product.name
+    assert_equal "Black chassis, Tungsten", product.variations
     assert product.photos.attached?
   end
 

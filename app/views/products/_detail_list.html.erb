@@ -1,0 +1,15 @@
+<% items = local_assigns.fetch(:items) { product.detail_items } %>
+<% if items.any? %>
+  <ul class="product-details">
+    <% items.each do |item| %>
+      <% label, value = product.detail_item_parts(item) %>
+      <li>
+        <% if label.present? %>
+          <strong><%= label %></strong><% if value.present? %>: <%= value %><% end %>
+        <% else %>
+          <%= item %>
+        <% end %>
+      </li>
+    <% end %>
+  </ul>
+<% end %>

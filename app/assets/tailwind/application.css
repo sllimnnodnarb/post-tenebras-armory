@@ -134,4 +134,27 @@
   .admin-confirm::backdrop {
     @apply bg-stone-900/50;
   }
+
+  .product-details {
+    @apply space-y-2.5 text-base text-stone-700;
+  }
+
+  .product-details li {
+    @apply relative pl-5 leading-relaxed;
+  }
+
+  .product-details li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 9999px;
+    background-color: #A67B5B;
+  }
+
+  .product-details strong {
+    @apply font-medium text-stone-900;
+  }
 }
