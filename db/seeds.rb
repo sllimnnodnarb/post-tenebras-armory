@@ -1,9 +1,26 @@
-# This file should ensure the existence of records required to run the application in every environment (production,
-# development, test). The code here should be idempotent so that it can be executed at any point in every environment.
-# The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
-#
-# Example:
-#
-#   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
-#     MovieGenre.find_or_create_by!(name: genre_name)
-#   end
+# Development sample data for the listing manager.
+if Rails.env.development?
+  admin = User.find_or_initialize_by(email: "admin@example.com")
+  admin.password = "password123"
+  admin.password_confirmation = "password123"
+  admin.admin = true
+  admin.save!
+
+  rifle = Product.find_or_initialize_by(name: "Vincens Tenebras")
+  rifle.assign_attributes(
+    subtitle: "conquering darkness",
+    description: "A precision rifle built for confident shots in open country.",
+    price: 9650,
+    category: "rifle",
+    status: "active"
+  )
+  rifle.save!
+
+  if rifle.photos.blank? && File.exist?(Rails.root.join("public/rifle-1.jpeg"))
+    rifle.photos.attach(
+      io: File.open(Rails.root.join("public/rifle-1.jpeg")),
+      filename: "rifle-1.jpeg",
+      content_type: "image/jpeg"
+    )
+  end
+end
