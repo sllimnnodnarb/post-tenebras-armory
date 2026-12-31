@@ -28,6 +28,16 @@ class Admin::ProductsControllerTest < ActionDispatch::IntegrationTest
     assert_select "td", text: /Field Hat/
   end
 
+  test "admin thumbnails use the storage service URL" do
+    sign_in @admin
+    attach_photo(@product, "photo.jpg")
+
+    get admin_products_url
+    assert_response :success
+    assert_select "img[src*='/rails/active_storage/blobs/redirect']", count: 0
+    assert_select "img[src*='/rails/active_storage/disk']"
+  end
+
   test "new form includes the photo drop zone" do
     sign_in @admin
     get new_admin_product_url
