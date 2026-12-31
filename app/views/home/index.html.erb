@@ -44,49 +44,41 @@
   </div>
 </section>
 
-  <!-- Available Products -->
-  <div class="py-20 bg-stone-50">
-    <div class="max-w-6xl mx-auto px-6">
-      <h3 class="text-center text-stone-400 uppercase tracking-widest text-sm mb-12">Available Builds</h3>
-      
-      <div class="grid md:grid-cols-3 gap-8">
-        
-        <!-- Product 1 -->
-        <div class="group relative bg-white border border-stone-100 hover:border-stone-300 transition p-8">
-          <div class="aspect-square bg-stone-100 mb-6 overflow-hidden cursor-zoom-in"
-               onclick="openLightbox('/rifle-1.jpeg')">
-            <img src="/rifle-1.jpeg" 
-                 alt="Vincens Tenebras rifle" 
-                 class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105 pointer-events-none">
-          </div>
-
-          <h4 class="font-medium text-lg">VINCENS TENEBRAS</h4>
-          <h4 class="font-medium text-lg" style="color: #A67B5B;"><i>(conquering darkness)</i></h4>
-          <p class="text-stone-500 text-sm mt-1 mb-6">$9,650</p>
-
-          <a href="#" 
-             class="absolute bottom-6 right-6 px-5 py-2.5 bg-stone-900 text-white text-sm tracking-wide hover:bg-stone-700 transition">
-            Buy Now
-          </a>
+ <!-- Available Products -->
+<div class="py-20 bg-stone-50">
+  <div class="max-w-6xl mx-auto px-6">
+    <h3 class="text-center text-stone-400 uppercase tracking-widest text-sm mb-12">Available Builds</h3>
+    
+    <div class="grid md:grid-cols-3 gap-8">
+  <% Product.all.each do |product| %>
+    <div class="group relative bg-white border border-stone-100 hover:border-stone-300 transition p-8">
+      <%= link_to product_path(product) do %>
+        <div class="aspect-square bg-stone-100 mb-6 overflow-hidden">
+          <% if product.photos.attached? %>
+            <%= image_tag product.photos.first, 
+                alt: product.name, 
+                class: "w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" %>
+          <% else %>
+            <div class="w-full h-full bg-stone-100"></div>
+          <% end %>
         </div>
-        
-        <!-- Product 2 -->
-        <div class="group bg-white border border-stone-100 hover:border-stone-300 transition p-8">
-          <div class="aspect-square bg-stone-100 mb-6"></div>
-          <h4 class="font-medium text-lg">Build 2</h4>
-          <p class="text-stone-500 text-sm mt-1">$12,275</p>
-        </div>
-        
-        <!-- Product 3 -->
-        <div class="group bg-white border border-stone-100 hover:border-stone-300 transition p-8">
-          <div class="aspect-square bg-stone-100 mb-6"></div>
-          <h4 class="font-medium text-lg">Build 3</h4>
-          <p class="text-stone-500 text-sm mt-1">$8,900</p>
-        </div>
+      <% end %>
 
-      </div>
+      <h4 class="font-medium text-lg"><%= product.name.upcase %></h4>
+<% if product.subtitle.present? %>
+  <h4 class="font-medium text-lg" style="color: #A67B5B;"><i>(<%= product.subtitle %>)</i></h4>
+<% end %>
+      <p class="text-stone-500 text-sm mt-1 mb-6">$<%= number_with_precision(product.price, precision: 2) %></p>
+
+      <a href="#" 
+         class="absolute bottom-6 right-6 px-5 py-2.5 bg-stone-900 text-white text-sm tracking-wide hover:bg-stone-700 transition">
+        Buy Now
+      </a>
     </div>
+  <% end %>
+</div>
   </div>
+</div>
   
   <!-- Customer Reviews Carousel -->
 <section class="py-24" style="background-color: #EDE6DB;">

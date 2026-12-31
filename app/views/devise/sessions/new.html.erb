@@ -1,0 +1,32 @@
+<div class="min-h-screen bg-stone-50 flex items-center justify-center px-6">
+  <div class="w-full max-w-md bg-white border border-stone-200 p-10">
+    <h2 class="text-3xl font-light text-stone-800 text-center mb-10">Admin Login</h2>
+
+    <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
+    Erb<% if @product.errors.any? %>
+  <div class="bg-red-50 border border-red-200 text-red-700 p-4 mb-6 text-sm">
+    <ul class="list-disc list-inside">
+      <% @product.errors.full_messages.each do |msg| %>
+        <li><%= msg %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+      <div class="mb-6">
+        <%= f.label :email, class: "block text-base text-stone-600 mb-2" %>
+        <%= f.email_field :email, autofocus: true, autocomplete: "email",
+            class: "w-full border border-stone-300 px-4 py-3 text-base focus:outline-none focus:border-stone-500" %>
+      </div>
+
+      <div class="mb-8">
+        <%= f.label :password, class: "block text-base text-stone-600 mb-2" %>
+        <%= f.password_field :password, autocomplete: "current-password",
+            class: "w-full border border-stone-300 px-4 py-3 text-base focus:outline-none focus:border-stone-500" %>
+      </div>
+
+      <div class="text-center">
+        <%= f.submit "Log in", class: "bg-stone-900 text-white px-10 py-3 text-base tracking-wide hover:bg-stone-700 transition" %>
+      </div>
+    <% end %>
+  </div>
+</div>

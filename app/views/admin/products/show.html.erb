@@ -1,0 +1,20 @@
+<div class="min-h-screen bg-stone-50 py-16">
+  <div class="max-w-3xl mx-auto px-6">
+    <h1 class="text-4xl font-light text-stone-800 mb-6"><%= @product.name %></h1>
+    <p class="text-xl text-stone-600 mb-4"><%= @product.category.capitalize %> · $<%= number_with_precision(@product.price, precision: 2) %></p>
+    <p class="text-base text-stone-700 mb-8 leading-relaxed"><%= @product.description %></p>
+
+    <% if @product.photos.attached? %>
+      <div class="grid grid-cols-2 gap-4 mb-8">
+        <% @product.photos.each do |photo| %>
+          <%= image_tag photo, class: "w-full h-64 object-cover" %>
+        <% end %>
+      </div>
+    <% end %>
+
+    <div class="flex gap-4">
+      <%= link_to "Edit", edit_admin_product_path(@product), class: "bg-stone-900 text-white px-6 py-2" %>
+      <%= link_to "Back to Listings", admin_products_path, class: "text-stone-600" %>
+    </div>
+  </div>
+</div>

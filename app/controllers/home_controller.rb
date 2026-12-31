@@ -1,4 +1,6 @@
 class HomeController < ApplicationController
-  def index
-  end
+ def index
+  @products = Product.all
+  @products_by_category = @products.group_by(&:category)
+ end
 end

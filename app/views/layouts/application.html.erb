@@ -29,6 +29,13 @@
   </head>
   
   <body>
+    <% if user_signed_in? && current_user.admin? %>
+  <div class="bg-stone-900 text-stone-300 text-sm py-3 px-6 flex justify-center gap-6">
+    <%= link_to "Listings", admin_products_path, class: "hover:text-white" %>
+    <%= link_to "Add Listing", new_admin_product_path, class: "hover:text-white" %>
+    <%= link_to "Logout", destroy_user_session_path, data: { turbo_method: :delete }, class: "hover:text-white" %>
+  </div>
+<% end %>
   <%= yield %>
 </body>
 </html>
