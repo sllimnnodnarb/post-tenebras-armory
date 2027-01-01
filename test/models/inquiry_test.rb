@@ -33,6 +33,12 @@ class InquiryTest < ActiveSupport::TestCase
     assert_includes inquiry.errors[:status], "is not included in the list"
   end
 
+  test "service must be one of the listed options" do
+    inquiry = Inquiry.new(name: "Ada", email: "ada@example.com", message: "Need a rifle", service: "Unknown")
+    assert_not inquiry.valid?
+    assert_includes inquiry.errors[:service], "is not included in the list"
+  end
+
   test "nullifies product_id when the product is deleted" do
     product = products(:rifle)
     inquiry = Inquiry.create!(name: "Ada", email: "ada@example.com", message: "Interested", product: product)

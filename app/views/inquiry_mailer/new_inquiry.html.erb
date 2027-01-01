@@ -3,6 +3,7 @@
 <p><strong>Name:</strong> <%= @inquiry.name %></p>
 <p><strong>Email:</strong> <%= mail_to @inquiry.email %></p>
 <p><strong>Phone:</strong> <%= @inquiry.phone.presence || "Not provided" %></p>
+<p><strong>Service:</strong> <%= @inquiry.service.presence || "Not specified" %></p>
 
 <% if @product %>
   <p>

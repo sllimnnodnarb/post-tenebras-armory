@@ -1,0 +1,113 @@
+<% content_for :title, "Services · Post Tenebras Armory" %>
+<% content_for :description, "Custom rifle builds, FFL transfers, firearm sales, suppressors, Cerakote, and gunsmithing services from Post Tenebras Armory." %>
+
+<% services = [
+  {
+    name: "Custom Rifle Builds",
+    image: "services/custom-rifle-builds.jpg",
+    alt: "Hands working the bolt of a rifle on a workshop bench, with a spare barrel and bolt nearby",
+    copy: "A custom rifle starts with how you shoot and the country you hunt. We build lightweight and ultra-light rifles for back-country hunting, then fit the details around that purpose. Our expertise is in rifles meant to be carried, and we will help shape the build with you."
+  },
+  {
+    name: "FFL Transfers",
+    image: "services/ffl-transfers.jpg",
+    alt: "A scoped rifle in an open hard case beside a clipboard and pen",
+    copy: "Firearms bought elsewhere can be shipped to us for a background check and legal transfer. We handle the receiving side carefully and walk you through what we need from you and the seller. Reach out before the firearm ships so the transfer is ready when it arrives."
+  },
+  {
+    name: "Rifle & Pistol Sales",
+    image: "services/rifle-pistol-sales.jpg",
+    alt: "Two rifles mounted on a wall above a pistol and a revolver",
+    copy: "We offer rifles and pistols for shooters who want a firearm chosen with care. Ask what is available, what it is meant to do, and whether it fits the way you shoot. We will help you sort through the options without the noise."
+  },
+  {
+    name: "Suppressors",
+    image: "services/suppressors.jpg",
+    alt: "Three suppressors resting on a stone slab",
+    copy: "Suppressors are NFA items and require ATF approval on a Form 4 before they can be transferred. A well-chosen suppressor can suit a lightweight back-country rifle without changing how you carry it. We will guide you through the approval and help you choose one that fits the firearm."
+  },
+  {
+    name: "Accessories",
+    image: "services/accessories.jpg",
+    alt: "A scope, sling, bipod, and scope rings arranged on a wooden bench",
+    copy: "The right accessory should support a lightweight rifle, not weigh it down. We can help you choose gear that belongs on a back-country rifle and leave off what does not. Tell us what you already have and what you want the setup to do."
+  },
+  {
+    name: "Custom Match Ammunition",
+    image: "services/match-ammunition.jpg",
+    alt: "A hand seating a cartridge on a reloading press beside finished rounds",
+    copy: "Match ammunition should be consistent from the first round to the last. We load custom match ammunition around the rifle and the distances you shoot, including the longer shots common in back-country hunting. Share the rifle and the purpose, and we will talk through a load that fits."
+  },
+  {
+    name: "Professional Certified Cerakote",
+    image: "services/cerakote.jpg",
+    alt: "A gloved hand spraying Cerakote onto a suspended firearm component",
+    copy: "Cerakote gives a rifle a durable finish and a look that belongs to the build. Finish options include Original, Olive Topo, Gray Viper, and Topo Woodland. Tell us the firearm and the finish you have in mind.",
+    preview: true
+  },
+  {
+    name: "Laser Etching, Engraving & Porting",
+    image: "services/laser-engraving-porting.jpg",
+    alt: "A ported barrel with scroll engraving held in a bench vise",
+    copy: "Laser etching and engraving can mark a firearm with clean, lasting detail. Porting is available when the build calls for it, and we will talk through whether it suits the rifle. Send the firearm details and what you want marked or changed."
+  }
+] %>
+
+<div class="bg-stone-50 text-stone-800">
+  <section class="services-hero">
+    <%= image_tag "services/workshop-ambiance.jpg", alt: "A dim gunsmith workshop with tools laid out on a wooden bench", loading: "eager" %>
+    <div class="services-hero-copy">
+      <div class="mx-auto max-w-6xl">
+        <p class="text-sm uppercase tracking-[0.28em] text-stone-300">Post Tenebras Armory</p>
+        <h1 class="mt-3 text-5xl font-light text-white md:text-6xl">Services</h1>
+        <p class="mt-4 max-w-xl text-lg text-stone-200">Gunsmithing, transfers, and custom work, guided by expertise and the same care as the rifles we build.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-6xl px-6 py-16 md:py-24">
+    <% services.each_with_index do |service, index| %>
+      <% if index == 4 %>
+        </div>
+        <div class="my-4">
+          <%= image_tag "services/craftsmanship-detail.jpg", alt: "Hands finishing a bolt on a workshop bench", class: "services-break", loading: "lazy" %>
+        </div>
+        <div class="mx-auto max-w-6xl px-6 py-16 md:py-24">
+      <% end %>
+
+      <section class="services-row <%= 'services-row-reverse' if index.odd? %> <%= 'mt-16 md:mt-24' unless index.zero? || index == 4 %>">
+        <%= image_tag service[:image], alt: service[:alt], class: "services-photo", loading: "lazy" %>
+        <div>
+          <p class="text-sm uppercase tracking-[0.22em] text-stone-500">Service</p>
+          <h2 class="mt-2 text-3xl font-light text-stone-800 md:text-4xl"><%= service[:name] %></h2>
+          <p class="mt-4 text-lg leading-relaxed text-stone-600"><%= service[:copy] %></p>
+          <% if service[:preview] && @preview_product %>
+            <p class="mt-3 text-base text-stone-600">
+              Preview the finish options on
+              <%= link_to @preview_product.name, product_path(@preview_product), class: "underline decoration-stone-300 underline-offset-4 hover:text-stone-900" %>.
+            </p>
+          <% end %>
+          <%= link_to "Talk to an Expert", root_path(service: service[:name], anchor: "custom-build"), class: "mt-6 inline-block bg-stone-900 px-6 py-3 text-sm tracking-wide text-white transition hover:bg-stone-700" %>
+        </div>
+      </section>
+    <% end %>
+  </div>
+
+  <section class="bg-stone-900 px-6 py-20 text-center text-stone-200">
+    <p class="text-sm uppercase tracking-[0.22em] text-stone-400">And More</p>
+    <h2 class="mt-3 text-3xl font-light text-white md:text-4xl">Don't see what you need? Ask us.</h2>
+    <p class="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-stone-300">If the work belongs in a careful gunsmith's shop, we want to hear about it. Send a note and we will tell you plainly whether we can help.</p>
+    <%= link_to "Talk to an Expert", root_path(service: "And More", anchor: "custom-build"), class: "mt-8 inline-block bg-white px-6 py-3 text-sm tracking-wide text-stone-900 transition hover:bg-stone-200" %>
+  </section>
+</div>
+
+<footer class="bg-stone-900 text-stone-400">
+  <div class="mx-auto flex max-w-6xl flex-col gap-3 px-6 py-8 text-xs tracking-wide md:flex-row md:items-center md:justify-between">
+    <p>© 2027 Post Tenebras Armory. All rights reserved.</p>
+    <div class="flex gap-5">
+      <%= link_to "Services", services_path, class: "text-stone-300 hover:text-white" %>
+      <%= link_to "Talk to an Expert", root_path(anchor: "custom-build"), class: "text-stone-300 hover:text-white" %>
+      <%= link_to "Email", "mailto:info@posttenebrasarmory.com", class: "text-stone-300 hover:text-white" %>
+    </div>
+  </div>
+</footer>

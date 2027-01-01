@@ -9,5 +9,8 @@ class HomeController < ApplicationController
       @inquiry.product = @inquiry_product
       @inquiry.message = "I'm interested in the #{@inquiry_product.name}."
     end
+
+    requested_service = params[:service].to_s
+    @inquiry.service = requested_service if Inquiry::SERVICES.include?(requested_service)
   end
 end

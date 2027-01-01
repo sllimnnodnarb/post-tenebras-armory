@@ -3,6 +3,7 @@ New custom build inquiry
 Name: <%= @inquiry.name %>
 Email: <%= @inquiry.email %>
 Phone: <%= @inquiry.phone.presence || "Not provided" %>
+Service: <%= @inquiry.service.presence || "Not specified" %>
 <% if @product -%>
 Product: <%= @product.name %>
 <%= product_url(@product) %>

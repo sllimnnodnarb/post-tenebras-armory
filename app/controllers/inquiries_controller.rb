@@ -29,7 +29,7 @@ class InquiriesController < ApplicationController
   private
 
   def inquiry_params
-    params.require(:inquiry).permit(:name, :email, :phone, :message, :product_id, :website)
+    params.require(:inquiry).permit(:name, :email, :phone, :message, :product_id, :website, :service)
   end
 
   def spam_params
