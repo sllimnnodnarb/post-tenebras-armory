@@ -1,0 +1,12 @@
+<header class="site-nav">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4">
+    <%= link_to root_path, class: "text-sm uppercase tracking-[0.22em] text-stone-100 hover:text-white" do %>
+      Post Tenebras Armory
+    <% end %>
+    <nav class="flex flex-wrap items-center justify-end gap-x-5 gap-y-2 text-sm tracking-wide text-stone-300" aria-label="Primary">
+      <%= link_to "Builds", root_path(anchor: "builds"), class: "hover:text-white" %>
+      <%= link_to "Services", services_path, class: "hover:text-white #{'text-white' if current_page?(services_path)}" %>
+      <%= link_to "Talk to an Expert", root_path(anchor: "custom-build"), class: "hover:text-white" %>
+    </nav>
+  </div>
+</header>

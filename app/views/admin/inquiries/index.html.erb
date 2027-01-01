@@ -14,6 +14,7 @@
       <thead class="bg-stone-50 text-sm uppercase tracking-wide text-stone-500">
         <tr>
           <th scope="col" class="px-5 py-3 font-medium">Customer</th>
+          <th scope="col" class="px-5 py-3 font-medium">Service</th>
           <th scope="col" class="px-5 py-3 font-medium">Product</th>
           <th scope="col" class="px-5 py-3 font-medium">Received</th>
           <th scope="col" class="px-5 py-3 font-medium">Status</th>
@@ -27,6 +28,7 @@
               <p class="text-lg text-stone-800"><%= inquiry.name %></p>
               <p class="text-sm text-stone-500"><%= inquiry.email %></p>
             </td>
+            <td class="px-5 py-4 text-stone-600"><%= inquiry.service.presence || "—" %></td>
             <td class="px-5 py-4 text-stone-600"><%= inquiry.product&.name || "Custom build" %></td>
             <td class="px-5 py-4 text-stone-600"><%= inquiry.created_at.strftime("%b %-d, %Y") %></td>
             <td class="px-5 py-4">
@@ -51,7 +53,7 @@
           <div class="min-w-0">
             <h2 class="truncate text-xl text-stone-800"><%= inquiry.name %></h2>
             <p class="mt-1 truncate text-sm text-stone-500"><%= inquiry.email %></p>
-            <p class="mt-1 text-sm text-stone-500"><%= inquiry.product&.name || "Custom build" %></p>
+            <p class="mt-1 text-sm text-stone-500"><%= inquiry.service.presence || inquiry.product&.name || "Custom build" %></p>
           </div>
           <span class="admin-status shrink-0 self-start whitespace-nowrap <%= inquiry_status_classes(inquiry.status) %>"><%= inquiry.status %></span>
         </div>

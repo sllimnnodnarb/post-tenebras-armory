@@ -7,7 +7,8 @@ class InquiryMailerTest < ActionMailer::TestCase
       email: "ada@example.com",
       phone: "555-0100",
       message: "Looking for a .22 Creedmoor build.",
-      product: products(:rifle)
+      product: products(:rifle),
+      service: "Custom Rifle Builds"
     )
 
     email = InquiryMailer.new_inquiry(inquiry)
@@ -19,6 +20,7 @@ class InquiryMailerTest < ActionMailer::TestCase
     assert_match "ada@example.com", email.body.encoded
     assert_match "555-0100", email.body.encoded
     assert_match "Looking for a .22 Creedmoor build.", email.body.encoded
+    assert_match "Custom Rifle Builds", email.body.encoded
     assert_match products(:rifle).name, email.body.encoded
     assert_match Rails.application.routes.url_helpers.product_url(products(:rifle), host: "example.com"), email.body.encoded
     assert_match Rails.application.routes.url_helpers.admin_inquiry_url(inquiry, host: "example.com"), email.body.encoded

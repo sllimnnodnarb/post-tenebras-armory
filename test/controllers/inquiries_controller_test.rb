@@ -19,6 +19,7 @@ class InquiriesControllerTest < ActionDispatch::IntegrationTest
     inquiry = Inquiry.order(:id).last
     assert_equal "Ada Lovelace", inquiry.name
     assert_equal @product.id, inquiry.product_id
+    assert_equal "Custom Rifle Builds", inquiry.service
     assert_equal "new", inquiry.status
     assert_redirected_to root_path(anchor: "custom-build")
     follow_redirect!
@@ -179,6 +180,7 @@ class InquiriesControllerTest < ActionDispatch::IntegrationTest
       phone: "555-0100",
       message: "I'm interested in a custom rifle.",
       product_id: @product.id,
+      service: "Custom Rifle Builds",
       form_token: InquirySpamGuard.issue_timestamp(issued_at: 10.seconds.ago),
       challenge_token: challenge.token,
       challenge_answer: challenge.answer

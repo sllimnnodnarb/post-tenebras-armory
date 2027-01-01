@@ -10,7 +10,8 @@ class Admin::InquiriesControllerTest < ActionDispatch::IntegrationTest
       email: "ada@example.com",
       phone: "555-0100",
       message: "Need a custom rifle.",
-      product: products(:rifle)
+      product: products(:rifle),
+      service: "Suppressors"
     )
   end
 
@@ -32,12 +33,14 @@ class Admin::InquiriesControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "h1", text: "Inquiries"
     assert_select "td", text: /Ada Lovelace/
+    assert_select "td", text: "Suppressors"
     assert_select "nav a", text: /Inquiries/
 
     get admin_inquiry_url(@inquiry)
     assert_response :success
     assert_select "h1", text: "Ada Lovelace"
     assert_select "p", text: "Need a custom rifle."
+    assert_select "dd", text: "Suppressors"
 
     patch admin_inquiry_url(@inquiry), params: { inquiry: { status: "contacted" } }
     assert_redirected_to admin_inquiry_url(@inquiry)

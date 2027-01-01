@@ -1,5 +1,17 @@
 class Inquiry < ApplicationRecord
   STATUSES = %w[new contacted closed].freeze
+  SERVICES = [
+    "Custom Rifle Builds",
+    "FFL Transfers",
+    "Rifle & Pistol Sales",
+    "Suppressors",
+    "Accessories",
+    "Custom Match Ammunition",
+    "Professional Certified Cerakote",
+    "Laser Etching, Engraving & Porting",
+    "And More",
+    "Other"
+  ].freeze
 
   belongs_to :product, optional: true
 
@@ -9,6 +21,7 @@ class Inquiry < ApplicationRecord
   validates :name, :email, :message, presence: true
   validates :email, format: { with: URI::MailTo::EMAIL_REGEXP }
   validates :status, inclusion: { in: STATUSES }
+  validates :service, inclusion: { in: SERVICES }, allow_blank: true
 
   before_validation :assign_default_status, on: :create
 
