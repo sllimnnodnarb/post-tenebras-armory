@@ -52,19 +52,45 @@
     <div class="grid md:grid-cols-3 gap-8">
   <% Product.all.each do |product| %>
     <div class="group relative bg-white border border-stone-100 hover:border-stone-300 transition p-8">
-      <%= link_to product_path(product) do %>
-        <div class="aspect-square bg-stone-100 mb-6 overflow-hidden">
-          <% if product.photos.attached? %>
-            <%= image_tag product.photos.first, 
-                alt: product.name, 
-                class: "w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" %>
-          <% else %>
-            <div class="w-full h-full bg-stone-100"></div>
-          <% end %>
-        </div>
+      <% if product.cerakote_finish_options? %>
+        <% lightbox_src = product.photos.attached? ? product.photos.first.url : asset_path("cerakote/original.jpg") %>
+        <button type="button"
+                class="block w-full p-0 border-0 bg-transparent cursor-pointer"
+                onclick="openLightbox('<%= j lightbox_src %>')"
+                aria-label="View <%= product.name %> finish options">
+          <div class="aspect-square bg-stone-100 mb-6 overflow-hidden">
+            <% if product.photos.attached? %>
+              <%= image_tag product.photos.first,
+                  alt: product.name,
+                  class: "w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" %>
+            <% else %>
+              <%= image_tag "cerakote/original.jpg",
+                  alt: product.name,
+                  class: "w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" %>
+            <% end %>
+          </div>
+        </button>
+      <% else %>
+        <%= link_to product_path(product) do %>
+          <div class="aspect-square bg-stone-100 mb-6 overflow-hidden">
+            <% if product.photos.attached? %>
+              <%= image_tag product.photos.first,
+                  alt: product.name,
+                  class: "w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" %>
+            <% else %>
+              <div class="w-full h-full bg-stone-100"></div>
+            <% end %>
+          </div>
+        <% end %>
       <% end %>
 
-      <h4 class="font-medium text-lg"><%= product.name.upcase %></h4>
+      <h4 class="font-medium text-lg">
+        <% if product.cerakote_finish_options? %>
+          <%= link_to product.name.upcase, product_path(product), class: "hover:text-stone-600" %>
+        <% else %>
+          <%= product.name.upcase %>
+        <% end %>
+      </h4>
 <% if product.subtitle.present? %>
   <h4 class="font-medium text-lg" style="color: #A67B5B;"><i>(<%= product.subtitle %>)</i></h4>
 <% end %>
@@ -261,12 +287,15 @@
       <div class="flex flex-col md:flex-row w-full max-w-6xl bg-stone-900 shadow-2xl overflow-hidden" style="max-height: 90vh;">
         
         <!-- LEFT: Image -->
-        <div id="lightbox-content" class="relative w-full md:w-3/5 bg-stone-950 overflow-hidden cursor-grab" style="min-height: 450px;">
-          <img id="lightbox-img" 
-               src="" 
-               alt="Product detail"
-               class="absolute top-1/2 left-1/2 select-none pointer-events-none"
-               style="max-width: 95%; max-height: 95%; width: auto; height: auto; transform: translate(-50%, -50%) scale(1);">
+        <div class="flex w-full flex-col md:w-3/5 bg-stone-950">
+          <div id="lightbox-content" class="relative w-full bg-stone-950 overflow-hidden cursor-grab" style="min-height: 450px; flex: 1 1 auto;">
+            <img id="lightbox-img" 
+                 src="" 
+                 alt="Product detail"
+                 class="absolute top-1/2 left-1/2 select-none pointer-events-none"
+                 style="max-width: 95%; max-height: 95%; width: auto; height: auto; transform: translate(-50%, -50%) scale(1);">
+          </div>
+          <%= render "products/cerakote_switcher", theme: :dark, image_selector: "#lightbox-img" %>
         </div>
 
         <!-- RIGHT: Specs -->
@@ -353,6 +382,7 @@
 
   window.openLightbox = function(src) {
     img.src = src;
+    img.style.opacity = '1';
     scale = 1;
     posX = 0;
     posY = 0;
@@ -360,6 +390,7 @@
 
     lightbox.classList.remove('hidden');
     document.body.style.overflow = 'hidden';
+    window.dispatchEvent(new Event('cerakote:reset'));
   };
 
   function closeLightbox() {
