@@ -45,7 +45,7 @@
 </section>
 
  <!-- Available Products -->
-<div class="py-20 bg-stone-50">
+<div id="builds" class="py-20 bg-stone-50">
   <div class="max-w-6xl mx-auto px-6">
     <h3 class="text-center text-stone-400 uppercase tracking-widest text-sm mb-12">Available Builds</h3>
     
@@ -70,10 +70,7 @@
 <% end %>
       <p class="text-stone-500 text-sm mt-1 mb-6">$<%= number_with_precision(product.price, precision: 2) %></p>
 
-      <a href="#" 
-         class="absolute bottom-6 right-6 px-5 py-2.5 bg-stone-900 text-white text-sm tracking-wide hover:bg-stone-700 transition">
-        Buy Now
-      </a>
+      <%= render "products/buy_button", product: product, css_class: "absolute bottom-6 right-6 px-5 py-2.5 bg-stone-900 text-white text-sm tracking-wide hover:bg-stone-700 transition" %>
     </div>
   <% end %>
 </div>
@@ -81,7 +78,7 @@
 </div>
   
   <!-- Customer Reviews Carousel -->
-<section class="py-24" style="background-color: #EDE6DB;">
+<section id="reviews" class="py-24" style="background-color: #EDE6DB;">
   <div class="max-w-4xl mx-auto px-6">
     
     <h3 class="text-center text-stone-400 uppercase tracking-widest text-sm mb-14">
@@ -169,48 +166,86 @@
 </section>
   
   <!-- Custom Build Inquiry -->
-<section class="py-24 bg-stone-50">
+<section id="custom-build" class="py-24 bg-stone-50">
   <div class="max-w-2xl mx-auto px-6">
     <h3 class="text-center text-stone-400 uppercase tracking-widest text-sm mb-4">Start a Custom Build</h3>
     <h2 class="text-center text-3xl md:text-4xl font-light text-stone-800 mb-10">
       Tell us what you need.
     </h2>
 
-    <form action="#" method="post" class="space-y-6">
+    <% if notice.present? %>
+      <p class="mb-8 border border-stone-300 bg-white px-4 py-3 text-center text-stone-800" role="status"><%= notice %></p>
+    <% end %>
+
+    <% if @inquiry_product.present? %>
+      <p class="mb-6 text-center text-sm tracking-wide text-stone-600">Inquiring about: <%= @inquiry_product.name %></p>
+    <% end %>
+
+    <% if @inquiry&.errors&.any? %>
+      <div class="mb-6 border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800" role="alert">
+        <p class="mb-2">Please fix the following:</p>
+        <ul class="list-disc pl-5 space-y-1">
+          <% @inquiry.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <%= form_with model: @inquiry, url: inquiries_path, class: "space-y-6" do |form| %>
+      <%= form.hidden_field :product_id %>
+
+      <div class="inquiry-honeypot" aria-hidden="true">
+        <%= form.label :website, "Website" %>
+        <%= form.text_field :website, tabindex: "-1", autocomplete: "off" %>
+      </div>
+
       <div>
-        <label class="block text-sm text-stone-600 mb-2">Name</label>
-        <input type="text" name="name" required 
-               class="w-full bg-white border border-stone-300 text-stone-800 px-4 py-3 focus:outline-none focus:border-stone-500">
+        <%= form.label :name, "Name", class: "block text-sm text-stone-600 mb-2" %>
+        <%= form.text_field :name, required: true,
+               class: "w-full bg-white border border-stone-300 text-stone-800 px-4 py-3 focus:outline-none focus:border-stone-500" %>
       </div>
 
       <div class="grid md:grid-cols-2 gap-6">
         <div>
-          <label class="block text-sm text-stone-600 mb-2">Email</label>
-          <input type="email" name="email" required 
-                 class="w-full bg-white border border-stone-300 text-stone-800 px-4 py-3 focus:outline-none focus:border-stone-500">
+          <%= form.label :email, "Email", class: "block text-sm text-stone-600 mb-2" %>
+          <%= form.email_field :email, required: true,
+                 class: "w-full bg-white border border-stone-300 text-stone-800 px-4 py-3 focus:outline-none focus:border-stone-500" %>
         </div>
         <div>
-          <label class="block text-sm text-stone-600 mb-2">Phone</label>
-          <input type="tel" name="phone" 
-                 class="w-full bg-white border border-stone-300 text-stone-800 px-4 py-3 focus:outline-none focus:border-stone-500">
+          <%= form.label :phone, "Phone", class: "block text-sm text-stone-600 mb-2" %>
+          <%= form.telephone_field :phone,
+                 class: "w-full bg-white border border-stone-300 text-stone-800 px-4 py-3 focus:outline-none focus:border-stone-500" %>
         </div>
       </div>
 
       <div>
-        <label class="block text-sm text-stone-600 mb-2">What are you looking for?</label>
-        <textarea name="message" rows="5" required 
-                  class="w-full bg-white border border-stone-300 text-stone-800 px-4 py-3 focus:outline-none focus:border-stone-500"
-                  placeholder="Caliber, intended use, preferences, timeline..."></textarea>
+        <%= form.label :message, "What are you looking for?", class: "block text-sm text-stone-600 mb-2" %>
+        <%= form.text_area :message, rows: 5, required: true,
+                  class: "w-full bg-white border border-stone-300 text-stone-800 px-4 py-3 focus:outline-none focus:border-stone-500",
+                  placeholder: "Caliber, intended use, preferences, timeline..." %>
       </div>
 
-      <div class="text-center">
-        <button type="submit" 
-                class="px-10 py-4 bg-stone-900 text-white text-md tracking-wide hover:bg-stone-700 transition"
-                style="padding:15px;">
-          Start My Custom Build
-        </button>
+      <%= hidden_field_tag "inquiry[form_token]", inquiry_form_token %>
+      <%= hidden_field_tag "inquiry[challenge_token]", inquiry_challenge.token %>
+
+      <div>
+        <%= label_tag "inquiry_challenge_answer", inquiry_challenge.question, class: "block text-sm text-stone-600 mb-2" %>
+        <%= text_field_tag "inquiry[challenge_answer]", nil, required: true, inputmode: "numeric", autocomplete: "off",
+              class: "w-full bg-white border border-stone-300 text-stone-800 px-4 py-3 focus:outline-none focus:border-stone-500" %>
       </div>
-    </form>
+
+      <% if turnstile_enabled? %>
+        <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+        <div class="cf-turnstile" data-sitekey="<%= ENV["TURNSTILE_SITE_KEY"] %>"></div>
+      <% end %>
+
+      <div class="text-center">
+        <%= form.submit "Start My Custom Build",
+                class: "px-10 py-4 bg-stone-900 text-white text-md tracking-wide hover:bg-stone-700 transition",
+                style: "padding:15px;" %>
+      </div>
+    <% end %>
   </div>
 </section>
 
@@ -256,9 +291,7 @@
 
           <div class="mt-8 pt-6 border-t border-stone-200">
             <p class="text-2xl font-medium mb-4">$9,650</p>
-            <a href="#" class="block w-full text-center px-6 py-3 bg-stone-900 text-white text-sm tracking-wide hover:bg-stone-700 transition">
-              Buy Now
-            </a>
+            <%= render "products/buy_button", product: nil, css_class: "block w-full text-center px-6 py-3 bg-stone-900 text-white text-sm tracking-wide hover:bg-stone-700 transition" %>
           </div>
         </div>
 
@@ -278,21 +311,24 @@
   <p>© 2027 Post Tenebras Armory. All rights reserved.</p>
   <div class="flex items-center gap-12">
     <div class="flex items-center gap-10">
-      <a href="https://facebook.com/yourpage" target="_blank" class="text-white hover:text-stone-300 transition" aria-label="Facebook" style="padding-right: 15px;">
-        <svg width="28" height="28" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-      </a>
-      <a href="https://instagram.com/yourpage" target="_blank" class="text-white hover:text-stone-300 transition" aria-label="Instagram" style="padding-right: 15px;">
-        <svg width="28" height="28" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
-      </a>
-      <a href="https://x.com/yourpage" target="_blank" class="text-white hover:text-stone-300 transition" aria-label="X" style="padding-right: 15px;">
-        <svg width="28" height="28" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-      </a>
+      <% if social_profile_url("FACEBOOK_URL") %>
+        <a href="<%= social_profile_url("FACEBOOK_URL") %>" target="_blank" rel="noopener noreferrer" class="text-white hover:text-stone-300 transition" aria-label="Facebook" style="padding-right: 15px;">
+          <svg width="28" height="28" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+      <% end %>
+      <% if social_profile_url("INSTAGRAM_URL") %>
+        <a href="<%= social_profile_url("INSTAGRAM_URL") %>" target="_blank" rel="noopener noreferrer" class="text-white hover:text-stone-300 transition" aria-label="Instagram" style="padding-right: 15px;">
+          <svg width="28" height="28" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        </a>
+      <% end %>
+      <% if social_profile_url("X_URL") %>
+        <a href="<%= social_profile_url("X_URL") %>" target="_blank" rel="noopener noreferrer" class="text-white hover:text-stone-300 transition" aria-label="X" style="padding-right: 15px;">
+          <svg width="28" height="28" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+      <% end %>
       <a href="mailto:info@posttenebrasarmory.com" class="text-white hover:text-stone-300 transition" aria-label="Email" style="padding-right: 15px;">
-  <svg width="28" height="28" fill="currentColor" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-</a>
-<a href="sms:+13075551234" class="text-white hover:text-stone-300 transition" aria-label="Text" style="padding-right: 15px;">
-  <svg width="28" height="28" fill="currentColor" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/></svg>
-</a>
+        <svg width="28" height="28" fill="currentColor" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+      </a>
     </div>
     <p class="text-stone-500 italic">Vincens Tenebras</p>
   </div>

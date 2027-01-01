@@ -1,0 +1,17 @@
+New custom build inquiry
+
+Name: <%= @inquiry.name %>
+Email: <%= @inquiry.email %>
+Phone: <%= @inquiry.phone.presence || "Not provided" %>
+<% if @product -%>
+Product: <%= @product.name %>
+<%= product_url(@product) %>
+<% else -%>
+Product: General custom build inquiry
+<% end -%>
+
+Message:
+<%= @inquiry.message %>
+
+View this inquiry in admin:
+<%= admin_inquiry_url(@inquiry) %>

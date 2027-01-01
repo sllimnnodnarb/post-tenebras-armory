@@ -5,7 +5,9 @@ Rails.application.routes.draw do
 
   namespace :admin do
     resources :products
+    resources :inquiries, only: [:index, :show, :update, :destroy]
   end
-  
+
+  resources :inquiries, only: [:create]
   resources :products, only: [:show]
 end

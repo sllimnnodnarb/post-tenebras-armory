@@ -1,0 +1,7 @@
+<%# This is the single place to swap in a payment processor checkout later. %>
+<%
+  product = local_assigns[:product]
+  css_class = local_assigns[:css_class].presence || local_assigns[:class_names].presence || "px-5 py-2.5 bg-stone-900 text-white text-sm tracking-wide hover:bg-stone-700 transition"
+  href = product.present? ? root_path(product_id: product.id, anchor: "custom-build") : root_path(anchor: "custom-build")
+%>
+<%= link_to "Buy Now", href, class: css_class %>

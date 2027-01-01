@@ -1,0 +1,19 @@
+<h1>New custom build inquiry</h1>
+
+<p><strong>Name:</strong> <%= @inquiry.name %></p>
+<p><strong>Email:</strong> <%= mail_to @inquiry.email %></p>
+<p><strong>Phone:</strong> <%= @inquiry.phone.presence || "Not provided" %></p>
+
+<% if @product %>
+  <p>
+    <strong>Product:</strong>
+    <%= link_to @product.name, product_url(@product) %>
+  </p>
+<% else %>
+  <p><strong>Product:</strong> General custom build inquiry</p>
+<% end %>
+
+<p><strong>Message:</strong></p>
+<p><%= simple_format(@inquiry.message) %></p>
+
+<p><%= link_to "View this inquiry in admin", admin_inquiry_url(@inquiry) %></p>

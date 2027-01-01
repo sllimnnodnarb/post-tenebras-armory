@@ -1,0 +1,71 @@
+<% content_for :title, "Inquiries · Post Tenebras Armory" %>
+
+<div class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+  <div>
+    <p class="text-sm uppercase tracking-[0.2em] text-stone-500">Customer messages</p>
+    <h1 class="mt-1 text-4xl font-light text-stone-800">Inquiries</h1>
+    <p class="mt-2 max-w-xl text-base text-stone-600">Review custom build requests, update their status, and follow up with customers.</p>
+  </div>
+</div>
+
+<% if @inquiries.any? %>
+  <div class="hidden overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm md:block">
+    <table class="min-w-full text-left">
+      <thead class="bg-stone-50 text-sm uppercase tracking-wide text-stone-500">
+        <tr>
+          <th scope="col" class="px-5 py-3 font-medium">Customer</th>
+          <th scope="col" class="px-5 py-3 font-medium">Product</th>
+          <th scope="col" class="px-5 py-3 font-medium">Received</th>
+          <th scope="col" class="px-5 py-3 font-medium">Status</th>
+          <th scope="col" class="px-5 py-3 font-medium text-right">Actions</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-stone-100">
+        <% @inquiries.each do |inquiry| %>
+          <tr class="transition hover:bg-stone-50">
+            <td class="px-5 py-4">
+              <p class="text-lg text-stone-800"><%= inquiry.name %></p>
+              <p class="text-sm text-stone-500"><%= inquiry.email %></p>
+            </td>
+            <td class="px-5 py-4 text-stone-600"><%= inquiry.product&.name || "Custom build" %></td>
+            <td class="px-5 py-4 text-stone-600"><%= inquiry.created_at.strftime("%b %-d, %Y") %></td>
+            <td class="px-5 py-4">
+              <span class="admin-status shrink-0 self-start whitespace-nowrap <%= inquiry_status_classes(inquiry.status) %>"><%= inquiry.status %></span>
+            </td>
+            <td class="px-5 py-4">
+              <div class="flex justify-end gap-2">
+                <%= link_to "View", admin_inquiry_path(inquiry), class: "btn btn-secondary btn-sm" %>
+                <%= button_to "Delete", admin_inquiry_path(inquiry), method: :delete, class: "btn btn-danger btn-sm", form: { data: { turbo_confirm: "Delete the inquiry from #{inquiry.name}? This cannot be undone." } } %>
+              </div>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid gap-4 md:hidden">
+    <% @inquiries.each do |inquiry| %>
+      <article class="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm transition hover:border-stone-300">
+        <div class="flex items-start justify-between gap-3">
+          <div class="min-w-0">
+            <h2 class="truncate text-xl text-stone-800"><%= inquiry.name %></h2>
+            <p class="mt-1 truncate text-sm text-stone-500"><%= inquiry.email %></p>
+            <p class="mt-1 text-sm text-stone-500"><%= inquiry.product&.name || "Custom build" %></p>
+          </div>
+          <span class="admin-status shrink-0 self-start whitespace-nowrap <%= inquiry_status_classes(inquiry.status) %>"><%= inquiry.status %></span>
+        </div>
+        <p class="mt-3 text-sm text-stone-500"><%= inquiry.created_at.strftime("%b %-d, %Y") %></p>
+        <div class="mt-4 flex gap-2">
+          <%= link_to "View", admin_inquiry_path(inquiry), class: "btn btn-secondary btn-sm flex-1" %>
+          <%= button_to "Delete", admin_inquiry_path(inquiry), method: :delete, class: "btn btn-danger btn-sm flex-1", form: { class: "flex-1", data: { turbo_confirm: "Delete the inquiry from #{inquiry.name}? This cannot be undone." } } %>
+        </div>
+      </article>
+    <% end %>
+  </div>
+<% else %>
+  <div class="rounded-2xl border border-dashed border-stone-300 bg-white px-6 py-16 text-center shadow-sm">
+    <h2 class="text-2xl text-stone-800">No inquiries yet</h2>
+    <p class="mx-auto mt-2 max-w-md text-stone-600">New custom build requests from the shop will show up here.</p>
+  </div>
+<% end %>
