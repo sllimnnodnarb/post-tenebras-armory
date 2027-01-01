@@ -166,4 +166,92 @@
     height: 1px;
     overflow: hidden;
   }
+
+  .cerakote-switcher {
+    width: 100%;
+  }
+
+  .cerakote-switcher-label {
+    margin: 0 0 0.5rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .cerakote-switcher-light .cerakote-switcher-label {
+    color: #78716c;
+  }
+
+  .cerakote-switcher-dark {
+    padding: 0.75rem 0.75rem 0.9rem;
+    background: #0c0a09;
+  }
+
+  .cerakote-switcher-dark .cerakote-switcher-label {
+    color: #d6d3d1;
+  }
+
+  .cerakote-thumbs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.5rem;
+    align-items: start;
+  }
+
+  .cerakote-thumb {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    text-align: center;
+  }
+
+  .cerakote-thumb-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border: 1px solid transparent;
+    transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+  }
+
+  .cerakote-switcher-light .cerakote-thumb-image {
+    border-color: #e7e5e4;
+  }
+
+  .cerakote-switcher-dark .cerakote-thumb-image {
+    border-color: #44403c;
+  }
+
+  .cerakote-thumb:hover .cerakote-thumb-image,
+  .cerakote-thumb:focus-visible .cerakote-thumb-image {
+    transform: translateY(-1px);
+    box-shadow: 0 0 0 2px #a67b5b;
+  }
+
+  .cerakote-thumb:focus-visible {
+    outline: none;
+  }
+
+  .cerakote-thumb.is-selected .cerakote-thumb-image {
+    border-color: #a67b5b;
+    box-shadow: 0 0 0 2px #a67b5b;
+  }
+
+  .cerakote-thumb-caption {
+    font-size: 0.62rem;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+  }
+
+  .cerakote-switcher-light .cerakote-thumb-caption {
+    color: #57534e;
+  }
+
+  .cerakote-switcher-dark .cerakote-thumb-caption {
+    color: #e7e5e4;
+  }
 }

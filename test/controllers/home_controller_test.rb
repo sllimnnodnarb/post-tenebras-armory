@@ -13,6 +13,10 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     assert_select "a[aria-label='Facebook']", count: 0
     assert_select "a[aria-label='Instagram']", count: 0
     assert_select "a[aria-label='X']", count: 0
+    assert_select "#lightbox [data-controller='cerakote-finish']"
+    assert_select "#lightbox .cerakote-thumb", count: 4
+    assert_select "#lightbox .cerakote-switcher-label", text: "Cerakote finish options"
+    assert_select "button[aria-label='View Vincens Tenebras finish options']"
   end
 
   test "footer social links render only when env urls are set" do

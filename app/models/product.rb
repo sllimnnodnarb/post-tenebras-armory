@@ -18,6 +18,10 @@ class Product < ApplicationRecord
     photos.first
   end
 
+  def cerakote_finish_options?
+    name.to_s.match?(/vincens tenebras/i)
+  end
+
   def detail_items
     list_items(description)
   end

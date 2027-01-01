@@ -6,6 +6,15 @@ class ProductsControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "a[href='#{root_path(product_id: products(:rifle).id, anchor: "custom-build")}']", text: "Buy Now"
     assert_select "a[href='#{root_path(anchor: "builds")}']", text: "Back to Builds"
+    assert_select "[data-controller='cerakote-finish']"
+    assert_select ".cerakote-thumb", count: 4
+    assert_select "#product-main-image"
+  end
+
+  test "cerakote switcher is omitted for other products" do
+    get product_url(products(:sold_hat))
+    assert_response :success
+    assert_select "[data-controller='cerakote-finish']", count: 0
   end
 
   test "product details render as an escaped bullet list" do

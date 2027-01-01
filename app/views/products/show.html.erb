@@ -4,10 +4,27 @@
     <p class="text-xl text-stone-600 mb-6"><%= @product.category.capitalize %> · $<%= number_with_precision(@product.price, precision: 2) %></p>
     
    <% if @product.photos.attached? %>
-  <div class="mb-8 space-y-4">
-    <% @product.photos.each do |photo| %>
-      <%= image_tag photo, class: "w-full h-auto" %>
-    <% end %>
+  <div class="mb-4">
+    <%= image_tag @product.photos.first, alt: @product.name, class: "w-full h-auto", id: "product-main-image" %>
+  </div>
+  <% if @product.cerakote_finish_options? %>
+    <div class="mb-8">
+      <%= render "products/cerakote_switcher", theme: :light, image_selector: "#product-main-image" %>
+    </div>
+  <% end %>
+  <% if @product.photos.size > 1 %>
+    <div class="mb-8 space-y-4">
+      <% @product.photos.drop(1).each do |photo| %>
+        <%= image_tag photo, alt: @product.name, class: "w-full h-auto" %>
+      <% end %>
+    </div>
+  <% end %>
+<% elsif @product.cerakote_finish_options? %>
+  <div class="mb-4">
+    <%= image_tag "cerakote/original.jpg", alt: @product.name, class: "w-full h-auto", id: "product-main-image" %>
+  </div>
+  <div class="mb-8">
+    <%= render "products/cerakote_switcher", theme: :light, image_selector: "#product-main-image" %>
   </div>
 <% end %>
 

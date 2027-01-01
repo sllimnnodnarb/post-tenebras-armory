@@ -1,5 +1,12 @@
 require "test_helper"
 
+class ProductCerakoteTest < ActiveSupport::TestCase
+  test "vincens tenebras offers cerakote finish options" do
+    assert products(:rifle).cerakote_finish_options?
+    assert_not products(:sold_hat).cerakote_finish_options?
+  end
+end
+
 class ProductTest < ActiveSupport::TestCase
   test "requires name, price, and category" do
     product = Product.new

@@ -1,0 +1,26 @@
+<% theme = local_assigns.fetch(:theme, :light) %>
+<% image_selector = local_assigns[:image_selector] %>
+<div class="cerakote-switcher <%= theme == :dark ? "cerakote-switcher-dark" : "cerakote-switcher-light" %>"
+     data-controller="cerakote-finish"
+     <% if image_selector.present? %>data-cerakote-finish-image-selector-value="<%= image_selector %>"<% end %>>
+  <% cerakote_finishes.each do |finish| %>
+    <link rel="preload" as="image" href="<%= asset_path(finish[:image]) %>">
+  <% end %>
+
+  <p class="cerakote-switcher-label">Cerakote finish options</p>
+  <div class="cerakote-thumbs" role="group" aria-label="Cerakote finish options">
+    <% cerakote_finishes.each do |finish| %>
+      <button type="button"
+              class="cerakote-thumb"
+              data-cerakote-finish-target="option"
+              data-action="cerakote-finish#select"
+              data-cerakote-finish-src="<%= asset_path(finish[:image]) %>"
+              data-cerakote-finish-alt="<%= finish[:name] %> Cerakote finish"
+              aria-pressed="false"
+              aria-label="Show <%= finish[:name] %> finish">
+        <%= image_tag finish[:thumb], alt: "", class: "cerakote-thumb-image" %>
+        <span class="cerakote-thumb-caption"><%= finish[:name] %></span>
+      </button>
+    <% end %>
+  </div>
+</div>
